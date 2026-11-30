@@ -358,7 +358,6 @@ get_header();
 					<p><?php esc_html_e( 'Bangladesh University, Dhaka', 'anisur-portfolio' ); ?></p>
 				</div>
 			</div>
-			</div>
 		</div>
 	</section>
 
