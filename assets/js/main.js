@@ -51,6 +51,82 @@ document.addEventListener('DOMContentLoaded', () => {
 		}
 	});
 
+	// Scroll depth and dwell time. The tracker only records pageviews on its
+	// own, so these are sent as explicit events. The guard sits inside each
+	// call because the Umami script is deferred and can arrive later.
+	const track = (name, props) => {
+		if (window.umami && typeof window.umami.track === 'function') {
+			window.umami.track(name, props);
+		}
+	};
+
+	const setupScrollTracking = () => {
+		const marks = [25, 50, 75, 100];
+		const seen = [];
+		const startedAt = Date.now();
+
+		const currentDepth = () => {
+			const doc = document.documentElement;
+			const scrollable = doc.scrollHeight - window.innerHeight;
+
+			if (scrollable <= 0) {
+				return 100;
+			}
+
+			return Math.min(100, Math.round((window.scrollY / scrollable) * 100));
+		};
+
+		let queued = false;
+
+		const measure = () => {
+			queued = false;
+			const depth = currentDepth();
+
+			marks.forEach((mark) => {
+				if (depth >= mark && seen.indexOf(mark) === -1) {
+					seen.push(mark);
+					track('Scroll Depth', { percent: mark });
+				}
+			});
+		};
+
+		window.addEventListener('scroll', () => {
+			if (queued) {
+				return;
+			}
+
+			queued = true;
+			window.requestAnimationFrame(measure);
+		}, { passive: true });
+
+		measure();
+
+		// How far they got and how long they stayed, sent on the way out.
+		let reported = false;
+
+		const reportLeave = () => {
+			if (reported) {
+				return;
+			}
+
+			reported = true;
+
+			track('Page Leave', {
+				seconds: Math.round((Date.now() - startedAt) / 1000),
+				depth: seen.length ? seen[seen.length - 1] : 0,
+			});
+		};
+
+		window.addEventListener('pagehide', reportLeave);
+		document.addEventListener('visibilitychange', () => {
+			if (document.visibilityState === 'hidden') {
+				reportLeave();
+			}
+		});
+	};
+
+	setupScrollTracking();
+
 	// Colour theme toggle
 	const themeToggle = document.querySelector('.theme-toggle');
 	const themeRoot = document.documentElement;
