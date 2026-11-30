@@ -637,11 +637,11 @@ get_header();
 						</div>
 						<div class="form-group">
 							<label for="contact-email"><?php esc_html_e( 'Email', 'anisur-portfolio' ); ?><span class="req-mark" aria-hidden="true">*</span></label>
-							<input type="email" id="contact-email" name="email" placeholder="<?php esc_attr_e( 'Your@email.com', 'anisur-portfolio' ); ?>" required>
+							<input type="email" id="contact-email" name="email" placeholder="<?php esc_attr_e( 'you@company.com', 'anisur-portfolio' ); ?>" required>
 						</div>
 						<div class="form-group">
 							<label for="contact-phone"><?php esc_html_e( 'Phone', 'anisur-portfolio' ); ?> <span style="opacity: 0.7;"><?php esc_html_e( '(optional)', 'anisur-portfolio' ); ?></span></label>
-							<input type="tel" id="contact-phone" name="phone" placeholder="+1 555 123 4567">
+							<input type="tel" id="contact-phone" name="phone" placeholder="<?php esc_attr_e( 'e.g. +1 555 0199', 'anisur-portfolio' ); ?>">
 						</div>
 						<div class="form-group">
 							<label for="contact-subject"><?php esc_html_e( 'Subject', 'anisur-portfolio' ); ?> <span style="opacity: 0.7;"><?php esc_html_e( '(optional)', 'anisur-portfolio' ); ?></span></label>
