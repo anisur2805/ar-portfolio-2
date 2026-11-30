@@ -1014,6 +1014,41 @@ function anisur_send_contact_email() {
 		'Reply-To: ' . $name . ' <' . $email . '>',
 	);
 
+	// On shared hosting a single sendmail hand-off can take seconds, and the
+	// visitor should not sit through it. Where the SAPI allows it, answer the
+	// browser first and send the mail after the connection is closed. The real
+	// outcome is still recorded and logged, so a failure stays visible in
+	// wp-admin even though the visitor already saw the thank-you.
+	if ( function_exists( 'litespeed_finish_request' ) || function_exists( 'fastcgi_finish_request' ) ) {
+		while ( ob_get_level() > 0 ) {
+			ob_end_clean();
+		}
+
+		if ( ! headers_sent() ) {
+			header( 'Content-Type: application/json; charset=UTF-8' );
+			nocache_headers();
+		}
+
+		echo wp_json_encode( array( 'success' => true ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- JSON response.
+
+		if ( function_exists( 'litespeed_finish_request' ) ) {
+			litespeed_finish_request();
+		} else {
+			fastcgi_finish_request();
+		}
+
+		$sent = wp_mail( $to, $subject, $body_html, $headers );
+
+		anisur_record_submission( $sent ? 'sent' : 'failed', $name, $user_subject );
+
+		if ( ! $sent ) {
+			// phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log -- server-side mail diagnostics, not debug output.
+			error_log( "Contact Form Email Failed (after responding): $to, $subject" );
+		}
+
+		exit;
+	}
+
 	if ( wp_mail( $to, $subject, $body_html, $headers ) ) {
 		anisur_record_submission( 'sent', $name, $user_subject );
 		wp_send_json_success();

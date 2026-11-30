@@ -5,7 +5,7 @@ jQuery(document).ready(function($) {
 
     // Used by the server-side time trap: no human can type a message within
     // seconds of the page appearing, but scripted browsers can.
-    const pageLoadedAt = Date.now();
+    let pageLoadedAt = Date.now();
 
     $form.on('submit', function(e) {
         e.preventDefault();
@@ -52,7 +52,30 @@ jQuery(document).ready(function($) {
                         if (window.umami && typeof window.umami.track === 'function') {
                             window.umami.track('Contact Submitted');
                         }
-                        $form.html('<div class="success-message" style="text-align: center; padding: 40px;"><h3>Thank You!</h3><p>Your message has been sent successfully. I will get back to you soon.</p></div>');
+                        // Keep the form usable: show a banner above it and
+                        // reset the fields, rather than replacing the form
+                        // with a dead message. A visitor may want to send a
+                        // second enquiry without reloading the page.
+                        $form[0].reset();
+                        $submitBtn.prop('disabled', false).text(originalBtnText);
+
+                        $('.contact-success').remove();
+
+                        const $banner = $('<p class="contact-success" role="status"></p>').text(
+                            'Thank you — your message has been sent. I usually reply within one business day.'
+                        );
+
+                        $form.before($banner);
+
+                        window.setTimeout(function () {
+                            $banner.fadeOut(300, function () {
+                                $(this).remove();
+                            });
+                        }, 9000);
+
+                        // Restart the time trap so an immediate follow-up is
+                        // not mistaken for an instant bot submission.
+                        pageLoadedAt = Date.now();
                     } else {
                         if (window.umami && typeof window.umami.track === 'function') {
                             window.umami.track('Contact Failed', { reason: 'rejected' });

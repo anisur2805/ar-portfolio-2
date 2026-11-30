@@ -2974,3 +2974,17 @@ html[data-theme="light"] .theme-toggle .theme-icon-dark {
 	justify-content: center;
 	gap: 16px;
 }
+
+/* Success banner shown above the contact form after a send. The form stays
+   in place so another message can be sent without a reload. */
+.contact-success {
+	margin-bottom: 20px;
+	padding: 14px 18px;
+	background: var(--accent-tint);
+	border: 1px solid var(--accent-primary);
+	border-left-width: 3px;
+	border-radius: var(--card-radius);
+	color: var(--text-primary);
+	font-size: 0.95rem;
+	line-height: 1.5;
+}
