@@ -868,9 +868,13 @@ function anisur_send_contact_email() {
 			$error_codes = ! empty( $verify_body['error-codes'] ) && is_array( $verify_body['error-codes'] ) ? $verify_body['error-codes'] : array();
 			$score       = isset( $verify_body['score'] ) ? (float) $verify_body['score'] : -1;
 
-			// Problems with the setup itself, not with the visitor: a.
-			// deprecated key, a wrong secret, an unregistered hostname.
-			$config_markers = array( 'invalid-input-secret', 'missing-input-secret', 'invalid-keys', 'hostname-mismatch', 'recaptcha-not-enabled' );
+			// Problems we cannot attribute to the visitor: a deprecated key,
+			// a wrong secret, an unregistered hostname, or a browser Google
+			// refuses to evaluate (hardened privacy browsers and embedded
+			// webviews both land here). Blocking those would silently cost
+			// real enquiries, so they are logged and allowed through while a
+			// genuine low score is still rejected.
+			$config_markers = array( 'invalid-input-secret', 'missing-input-secret', 'invalid-keys', 'hostname-mismatch', 'recaptcha-not-enabled', 'browser-error' );
 			$is_config      = array_intersect( $error_codes, $config_markers ) || (bool) preg_grep( '/migrate your key/i', $error_codes );
 
 			if ( empty( $verify_body['success'] ) && $is_config ) {
