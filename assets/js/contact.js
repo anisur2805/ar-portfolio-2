@@ -48,13 +48,23 @@ jQuery(document).ready(function($) {
                 },
                 success: function(response) {
                     if (response.success) {
+                        // Analytics: a real person completed the form.
+                        if (window.umami && typeof window.umami.track === 'function') {
+                            window.umami.track('Contact Submitted');
+                        }
                         $form.html('<div class="success-message" style="text-align: center; padding: 40px;"><h3>Thank You!</h3><p>Your message has been sent successfully. I will get back to you soon.</p></div>');
                     } else {
+                        if (window.umami && typeof window.umami.track === 'function') {
+                            window.umami.track('Contact Failed', { reason: 'rejected' });
+                        }
                         alert(response.data.message || 'Something went wrong. Please try again.');
                         $submitBtn.prop('disabled', false).text(originalBtnText);
                     }
                 },
                 error: function() {
+                    if (window.umami && typeof window.umami.track === 'function') {
+                        window.umami.track('Contact Failed', { reason: 'server' });
+                    }
                     alert('Server error. Please try again later.');
                     $submitBtn.prop('disabled', false).text(originalBtnText);
                 }

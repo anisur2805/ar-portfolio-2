@@ -9,6 +9,48 @@ document.addEventListener('DOMContentLoaded', () => {
 		}
 	});
 
+	// Outbound click tracking — which actions actually get used.
+	const trackable = (link) => {
+		if (link.classList.contains('btn-resume')) {
+			return 'Resume Download';
+		}
+		if (link.closest('.header-cta') || link.closest('.contact-channels')) {
+			return 'Book a Call';
+		}
+		if (link.classList.contains('case-study-link')) {
+			return 'Case Study Click';
+		}
+		if (link.classList.contains('repo-chip')) {
+			return 'Repository Click';
+		}
+		return null;
+	};
+
+	document.addEventListener('click', (event) => {
+		if (!window.umami || typeof window.umami.track !== 'function') {
+			return;
+		}
+
+		const link = event.target.closest('a[href]');
+
+		if (!link) {
+			return;
+		}
+
+		const href = link.getAttribute('href') || '';
+
+		// Only real outbound navigation is interesting.
+		if (!/^https?:\/\//.test(href) || href.indexOf(window.location.host) !== -1) {
+			return;
+		}
+
+		const label = trackable(link);
+
+		if (label) {
+			window.umami.track(label, { url: href });
+		}
+	});
+
 	// Colour theme toggle
 	const themeToggle = document.querySelector('.theme-toggle');
 	const themeRoot = document.documentElement;

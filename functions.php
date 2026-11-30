@@ -80,6 +80,16 @@ function anisur_register_settings() {
 		)
 	);
 
+	register_setting(
+		'anisur_portfolio_group',
+		'anisur_umami_website_id',
+		array(
+			'type'              => 'string',
+			'default'           => '',
+			'sanitize_callback' => 'sanitize_text_field',
+		)
+	);
+
 	foreach ( array( 'header', 'hero', 'footer' ) as $placement ) {
 		register_setting(
 			'anisur_portfolio_group',
@@ -145,6 +155,17 @@ function anisur_render_settings_page() {
 					</td>
 				</tr>
 				<tr>
+					<th scope="row">
+						<label for="anisur_umami_website_id"><?php esc_html_e( 'Umami website ID', 'anisur-portfolio' ); ?></label>
+					</th>
+					<td>
+						<input type="text" class="regular-text code" id="anisur_umami_website_id" name="anisur_umami_website_id" value="<?php echo esc_attr( get_option( 'anisur_umami_website_id', '' ) ); ?>">
+						<p class="description">
+							<?php esc_html_e( 'Paste the website ID from cloud.umami.is. Leave empty to disable analytics. Local hosts are never tracked.', 'anisur-portfolio' ); ?>
+						</p>
+					</td>
+				</tr>
+				<tr>
 					<th scope="row"><?php esc_html_e( 'Show the button in', 'anisur-portfolio' ); ?></th>
 					<td>
 						<label>
@@ -164,6 +185,59 @@ function anisur_render_settings_page() {
 			</table>
 			<?php submit_button(); ?>
 		</form>
+
+		<?php
+		$sent_7   = anisur_submission_count( 7, 'sent' );
+		$sent_30  = anisur_submission_count( 30, 'sent' );
+		$fail_30  = anisur_submission_count( 30, 'failed' );
+		$recent   = get_option( 'anisur_contact_recent', array() );
+		$recent   = is_array( $recent ) ? $recent : array();
+		?>
+		<hr>
+		<h2><?php esc_html_e( 'Contact form activity', 'anisur-portfolio' ); ?></h2>
+		<p class="description">
+			<?php esc_html_e( 'Counted on the server, so ad blockers and disabled JavaScript cannot hide these numbers.', 'anisur-portfolio' ); ?>
+		</p>
+		<table class="widefat striped" style="max-width:520px;">
+			<tbody>
+				<tr>
+					<td><?php esc_html_e( 'Submitted (last 7 days)', 'anisur-portfolio' ); ?></td>
+					<td><strong><?php echo esc_html( number_format_i18n( $sent_7 ) ); ?></strong></td>
+				</tr>
+				<tr>
+					<td><?php esc_html_e( 'Submitted (last 30 days)', 'anisur-portfolio' ); ?></td>
+					<td><strong><?php echo esc_html( number_format_i18n( $sent_30 ) ); ?></strong></td>
+				</tr>
+				<tr>
+					<td><?php esc_html_e( 'Failed sends (last 30 days)', 'anisur-portfolio' ); ?></td>
+					<td><strong><?php echo esc_html( number_format_i18n( $fail_30 ) ); ?></strong></td>
+				</tr>
+			</tbody>
+		</table>
+
+		<?php if ( ! empty( $recent ) ) : ?>
+			<h2 style="margin-top:28px;"><?php esc_html_e( 'Recent submissions', 'anisur-portfolio' ); ?></h2>
+			<table class="widefat striped" style="max-width:760px;">
+				<thead>
+					<tr>
+						<th><?php esc_html_e( 'When', 'anisur-portfolio' ); ?></th>
+						<th><?php esc_html_e( 'Name', 'anisur-portfolio' ); ?></th>
+						<th><?php esc_html_e( 'Subject', 'anisur-portfolio' ); ?></th>
+						<th><?php esc_html_e( 'Status', 'anisur-portfolio' ); ?></th>
+					</tr>
+				</thead>
+				<tbody>
+					<?php foreach ( $recent as $entry ) : ?>
+						<tr>
+							<td><?php echo esc_html( $entry['time'] ); ?></td>
+							<td><?php echo esc_html( $entry['name'] ); ?></td>
+							<td><?php echo esc_html( '' !== $entry['subject'] ? $entry['subject'] : '—' ); ?></td>
+							<td><?php echo esc_html( 'sent' === $entry['outcome'] ? __( 'Sent', 'anisur-portfolio' ) : __( 'Failed', 'anisur-portfolio' ) ); ?></td>
+						</tr>
+					<?php endforeach; ?>
+				</tbody>
+			</table>
+		<?php endif; ?>
 	</div>
 	<?php
 }
@@ -178,6 +252,104 @@ function anisur_load_textdomain() {
 	load_theme_textdomain( 'anisur-portfolio', get_template_directory() . '/languages' );
 }
 add_action( 'after_setup_theme', 'anisur_load_textdomain' );
+
+/**
+ * Print the Umami analytics snippet.
+ *
+ * The website id is set in wp-admin so it can differ per environment, and the
+ * tag is suppressed on local hosts so development visits never pollute the
+ * production dashboard.
+ */
+function anisur_umami_snippet() {
+	$website_id = get_option( 'anisur_umami_website_id', '' );
+
+	if ( ! $website_id ) {
+		return;
+	}
+
+	$host = wp_parse_url( home_url(), PHP_URL_HOST );
+
+	if ( ! $host || '127.0.0.1' === $host || '::1' === $host || preg_match( '/(^|\.)(localhost|local|test|invalid)$/', $host ) ) {
+		return;
+	}
+
+	printf(
+		'<script defer src="%s" data-website-id="%s"></script>' . "\n",
+		esc_url( 'https://cloud.umami.is/script.js' ),
+		esc_attr( $website_id )
+	);
+}
+add_action( 'wp_head', 'anisur_umami_snippet', 30 );
+
+/**
+ * Record a contact-form outcome server side.
+ *
+ * Analytics scripts can be blocked and bots can fire events, so the reliable
+ * count of real submissions is kept here instead. Data lives in two options
+ * that are never autoloaded.
+ *
+ * @param string $outcome Either "sent" or "failed".
+ * @param string $name    Visitor name.
+ * @param string $subject Optional subject line.
+ */
+function anisur_record_submission( $outcome, $name = '', $subject = '' ) {
+	$outcome = ( 'failed' === $outcome ) ? 'failed' : 'sent';
+	$day     = wp_date( 'Y-m-d' );
+
+	$counts = get_option( 'anisur_contact_counts', array() );
+	$counts = is_array( $counts ) ? $counts : array();
+
+	$key            = $day . '|' . $outcome;
+	$counts[ $key ] = isset( $counts[ $key ] ) ? (int) $counts[ $key ] + 1 : 1;
+
+	// Keep roughly a quarter of history.
+	$cutoff = wp_date( 'Y-m-d', time() - 95 * DAY_IN_SECONDS );
+	foreach ( array_keys( $counts ) as $stored ) {
+		if ( strcmp( substr( (string) $stored, 0, 10 ), $cutoff ) < 0 ) {
+			unset( $counts[ $stored ] );
+		}
+	}
+
+	update_option( 'anisur_contact_counts', $counts, false );
+
+	$recent = get_option( 'anisur_contact_recent', array() );
+	$recent = is_array( $recent ) ? $recent : array();
+
+	array_unshift(
+		$recent,
+		array(
+			'time'    => current_time( 'mysql' ),
+			'outcome' => $outcome,
+			'name'    => (string) $name,
+			'subject' => (string) $subject,
+		)
+	);
+
+	update_option( 'anisur_contact_recent', array_slice( $recent, 0, 20 ), false );
+}
+
+/**
+ * Total submissions for the last N days.
+ *
+ * @param int    $days    Number of days to look back.
+ * @param string $outcome Either "sent" or "failed".
+ * @return int
+ */
+function anisur_submission_count( $days, $outcome = 'sent' ) {
+	$counts = get_option( 'anisur_contact_counts', array() );
+	$counts = is_array( $counts ) ? $counts : array();
+	$total  = 0;
+
+	for ( $i = 0; $i < $days; $i++ ) {
+		$key = wp_date( 'Y-m-d', time() - $i * DAY_IN_SECONDS ) . '|' . $outcome;
+
+		if ( isset( $counts[ $key ] ) ) {
+			$total += (int) $counts[ $key ];
+		}
+	}
+
+	return $total;
+}
 
 /**
  * Front-end meta description, Open Graph and Twitter card tags.
@@ -839,8 +1011,10 @@ function anisur_send_contact_email() {
 	);
 
 	if ( wp_mail( $to, $subject, $body_html, $headers ) ) {
+		anisur_record_submission( 'sent', $name, $user_subject );
 		wp_send_json_success();
 	} else {
+		anisur_record_submission( 'failed', $name, $user_subject );
 		// phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log -- server-side mail diagnostics, not debug output.
 		error_log( "Contact Form Email Failed: $to, $subject" );
 		wp_send_json_error( array( 'message' => 'Failed to send email. Please try again later.' ) );
