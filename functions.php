@@ -451,7 +451,7 @@ function anisur_portfolio_scripts() {
 
 	// Load More & Contact Scripts.
 	if ( is_front_page() ) {
-		wp_enqueue_script( 'anisur-load-more', get_template_directory_uri() . '/assets/js/load-more.js', array( 'jquery' ), '1.0.0', true );
+		wp_enqueue_script( 'anisur-load-more', get_template_directory_uri() . '/assets/js/load-more.js', array( 'jquery' ), (string) filemtime( get_template_directory() . '/assets/js/load-more.js' ), true );
 
 		$recaptcha_site_key = get_theme_mod( 'recaptcha_site_key', '' );
 
@@ -469,7 +469,7 @@ function anisur_portfolio_scripts() {
 			'anisur-contact',
 			get_template_directory_uri() . '/assets/js/contact.js',
 			! empty( $recaptcha_site_key ) ? array( 'jquery', 'google-recaptcha' ) : array( 'jquery' ),
-			'1.0.0',
+			(string) filemtime( get_template_directory() . '/assets/js/contact.js' ),
 			true
 		);
 
