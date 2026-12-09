@@ -243,6 +243,21 @@ function anisur_render_settings_page() {
 }
 
 /**
+ * Send a small set of security headers.
+ */
+function anisur_security_headers() {
+	if ( headers_sent() ) {
+		return;
+	}
+
+	header( 'X-Content-Type-Options: nosniff' );
+	header( 'X-Frame-Options: SAMEORIGIN' );
+	header( 'Referrer-Policy: strict-origin-when-cross-origin' );
+	header( 'Permissions-Policy: geolocation=(), microphone=(), camera=()' );
+}
+add_action( 'send_headers', 'anisur_security_headers' );
+
+/**
  * Load the theme's translations.
  *
  * Strings live in the templates and are wrapped in the WordPress i18n
@@ -836,21 +851,45 @@ function anisur_send_contact_email() {
 		wp_send_json_success();
 	}
 
+	// Only accept a submission that actually came from this site. A browser
+	// always sends Origin (and usually Referer) on a form post; scripts and
+	// bots typically send neither. This is the cheapest way to stop a spam
+	// run from turning into a request storm against Google and the mail server.
+	$site_host = wp_parse_url( home_url(), PHP_URL_HOST );
+	$origin    = isset( $_SERVER['HTTP_ORIGIN'] ) ? esc_url_raw( wp_unslash( $_SERVER['HTTP_ORIGIN'] ) ) : '';
+	$referer   = isset( $_SERVER['HTTP_REFERER'] ) ? esc_url_raw( wp_unslash( $_SERVER['HTTP_REFERER'] ) ) : '';
+	$origin    = ( 'null' === $origin ) ? '' : $origin;
+
+	if ( $site_host && ! $origin && ! $referer ) {
+		wp_send_json_error( array( 'message' => 'Invalid request.' ) );
+	}
+
+	if ( $site_host && $origin && wp_parse_url( $origin, PHP_URL_HOST ) !== $site_host ) {
+		wp_send_json_error( array( 'message' => 'Invalid request.' ) );
+	}
+
 	// reCAPTCHA v3 verification (only when a key AND a token are present).
 	//
-	// This must never take the form down. Keys get deprecated, hostname-locked.
-	// to another domain, or Google can be unreachable — failing closed in any.
-	// of those cases locks out every real visitor. So only an actual low score.
-	// or a malformed/replayed token is rejected; configuration problems are.
-	// logged loudly and allowed through. An absent token (an ad blocker, or a.
-	// script that failed to load) skips this block entirely for the same reason.
+	// This must never take the form down. Keys get deprecated or hostname
+	// locked to another domain, and Google can be unreachable, so failing
+	// closed in any of those cases locks out every real visitor. Only an
+	// actual low score or a malformed/replayed token is rejected; configuration
+	// problems are logged loudly and allowed through. An absent token (an ad
+	// blocker, or a script that failed to load) skips this block for the same
+	// reason.
 	$recaptcha_secret = get_theme_mod( 'recaptcha_secret_key', '' );
 
-	if ( ! empty( $recaptcha_secret ) && ! empty( $recaptcha ) ) {
+	// If Google's endpoint was unreachable recently, stop paying that wait on
+	// every single submission for the next hour.
+	$recaptcha_skipped = (bool) get_transient( 'anisur_recaptcha_down' );
+
+	if ( ! empty( $recaptcha_secret ) && ! empty( $recaptcha ) && ! $recaptcha_skipped ) {
 		$verify_response = wp_remote_post(
 			'https://www.google.com/recaptcha/api/siteverify',
 			array(
-				'timeout' => 10,
+				'timeout'             => 4,
+				'limit_response_size' => 8192,
+				'user-agent'          => 'AnisurPortfolio/1.0 (+https://portfolio.clandevs.com)',
 				'body'    => array(
 					'secret'   => $recaptcha_secret,
 					'response' => $recaptcha,
@@ -860,6 +899,8 @@ function anisur_send_contact_email() {
 		);
 
 		if ( is_wp_error( $verify_response ) ) {
+			set_transient( 'anisur_recaptcha_down', 1, HOUR_IN_SECONDS );
+
 			// phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log -- server-side mail diagnostics, not debug output.
 			error_log( 'reCAPTCHA unreachable, allowing submission: ' . $verify_response->get_error_message() );
 		} else {
@@ -897,6 +938,19 @@ function anisur_send_contact_email() {
 		}
 
 		set_transient( $rate_key, $count + 1, 10 * MINUTE_IN_SECONDS );
+
+		// Daily ceiling per IP. The ten-minute limit alone still allows a
+		// sustained bot to fire hundreds of submissions a day, and every one of
+		// those costs the server a Google call and a mail attempt.
+		$day_key   = 'anisur_contact_day_' . md5( $ip_address . wp_date( 'Y-m-d' ) );
+		$day_count = (int) get_transient( $day_key );
+
+		if ( $day_count >= 12 ) {
+			// Pretend it worked so the bot gets no feedback.
+			wp_send_json_success();
+		}
+
+		set_transient( $day_key, $day_count + 1, DAY_IN_SECONDS );
 	}
 
 	$to      = get_option( 'admin_email' );
