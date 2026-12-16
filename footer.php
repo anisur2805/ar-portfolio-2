@@ -8,6 +8,10 @@
 ?>
 	<footer id="colophon" class="site-footer">
 		<div class="container footer-container">
+			<div class="footer-mark">
+				<span class="footer-wordmark"><?php echo esc_html( (string) wp_parse_url( home_url(), PHP_URL_HOST ) ); ?></span>
+			</div>
+
 			<div class="footer-grid">
 				<!-- Column 1: Branding -->
 				<div class="footer-col branding-col">
@@ -24,7 +28,7 @@
 
 				<!-- Column 2: Quick Links -->
 				<div class="footer-col links-col">
-					<h5 class="footer-title"><?php esc_html_e( 'NAVIGATE', 'anisur-portfolio' ); ?></h5>
+					<h2 class="footer-title"><?php esc_html_e( 'NAVIGATE', 'anisur-portfolio' ); ?></h2>
 					<ul class="footer-nav">
 						<li><a href="#hero"><?php esc_html_e( 'Home', 'anisur-portfolio' ); ?></a></li>
 						<li><a href="#work"><?php esc_html_e( 'Work', 'anisur-portfolio' ); ?></a></li>
@@ -36,7 +40,7 @@
 
 				<!-- Column 3: Contact -->
 				<div class="footer-col contact-col">
-					<h5 class="footer-title"><?php esc_html_e( 'CONTACT', 'anisur-portfolio' ); ?></h5>
+					<h2 class="footer-title"><?php esc_html_e( 'CONTACT', 'anisur-portfolio' ); ?></h2>
 					<div class="contact-info">
 						<a href="mailto:anisur2805@gmail.com" class="contact-link"><?php esc_html_e( 'anisur2805@gmail.com', 'anisur-portfolio' ); ?></a>
 						<p class="location"><?php esc_html_e( 'Joypurhat, Bangladesh (GMT+6)', 'anisur-portfolio' ); ?></p>
@@ -50,7 +54,7 @@
 
 				<!-- Column 4: Status -->
 				<div class="footer-col status-col">
-					<h5 class="footer-title"><?php esc_html_e( 'STATUS', 'anisur-portfolio' ); ?></h5>
+					<h2 class="footer-title"><?php esc_html_e( 'STATUS', 'anisur-portfolio' ); ?></h2>
 					<div class="availability-card">
 						<div class="status-indicator">
 							<span class="pulse"></span>

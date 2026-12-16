@@ -49,7 +49,7 @@ get_header();
 					</div>
 					<div class="code-content">
 						<pre><code><span class="line"><span class="num">01</span> <span class="keyword">class</span> <span class="class">WP_Core_Architect</span> {</span>
-<span class="line"><span class="num">02</span>   <span class="keyword">private</span> <span class="variable">$experience</span> = <span class="number">5</span>;</span>
+<span class="line"><span class="num">02</span>   <span class="keyword">private</span> <span class="variable">$experience</span> = <span class="number">7</span>;</span>
 <span class="line"><span class="num">03</span> </span>
 <span class="line"><span class="num">04</span>   <span class="keyword">public</span> <span class="keyword">function</span> <span class="function">optimize</span>() {</span>
 <span class="line"><span class="num">05</span>     <span class="keyword">return</span> <span class="variable">$this</span>-><span class="function">refactor</span>([</span>
@@ -158,8 +158,8 @@ get_header();
 	<section id="philosophy" class="section philosophy-section">
 		<div class="container geography-grid">
 			<div class="philosophy-header">
-				<h2 class="section-badge"><?php esc_html_e( 'PHILOSOPHY', 'anisur-portfolio' ); ?></h2>
-				<h3 class="philosophy-title"><?php esc_html_e( 'The Philosophy of', 'anisur-portfolio' ); ?><br><span class="accent-text"><?php esc_html_e( 'Clean Execution', 'anisur-portfolio' ); ?></span></h3>
+				<p class="section-badge"><?php esc_html_e( 'PHILOSOPHY', 'anisur-portfolio' ); ?></p>
+				<h2 class="philosophy-title"><?php esc_html_e( 'The Philosophy of', 'anisur-portfolio' ); ?><br><span class="accent-text"><?php esc_html_e( 'Clean Execution', 'anisur-portfolio' ); ?></span></h2>
 			</div>
 			<div class="philosophy-content">
 				<p><?php esc_html_e( 'I architect WordPress ecosystems that scale. My approach bridges the gap between high-fidelity Figma designs and robust, performance-driven implementations. I specialize in modular architectures that prioritize developer velocity and long-term maintainability.', 'anisur-portfolio' ); ?></p>
@@ -172,30 +172,30 @@ get_header();
 	<section id="expertise" class="section expertise-section">
 		<div class="container">
 			<div class="section-info text-center">
-				<h2 class="section-badge"><?php esc_html_e( 'EXPERTISE', 'anisur-portfolio' ); ?></h2>
-				<h3 class="section-title"><?php esc_html_e( 'Core Expertise', 'anisur-portfolio' ); ?></h3>
+				<p class="section-badge"><?php esc_html_e( 'EXPERTISE', 'anisur-portfolio' ); ?></p>
+				<h2 class="section-title"><?php esc_html_e( 'Core Expertise', 'anisur-portfolio' ); ?></h2>
 				<p class="section-subtitle"><?php esc_html_e( 'Specializing in solutions for complex WP requirements.', 'anisur-portfolio' ); ?></p>
 			</div>
 			
 			<div class="expertise-grid">
 				<div class="expertise-card">
-					<span class="card-icon">🧩</span>
-					<h4><?php esc_html_e( 'Custom Plugin Development', 'anisur-portfolio' ); ?></h4>
+					<span class="card-icon" aria-hidden="true"><i class="fa-solid fa-cubes"></i></span>
+					<h3><?php esc_html_e( 'Custom Plugin Development', 'anisur-portfolio' ); ?></h3>
 					<p><?php esc_html_e( 'Production plugins built from scratch — architecture, REST endpoints, admin UI and release pipelines that pass PHPCS, WPCS and Plugin Check before they ship.', 'anisur-portfolio' ); ?></p>
 				</div>
 				<div class="expertise-card">
-					<span class="card-icon">🧱</span>
-					<h4><?php esc_html_e( 'Gutenberg &amp; Block Engineering', 'anisur-portfolio' ); ?></h4>
+					<span class="card-icon" aria-hidden="true"><i class="fa-solid fa-layer-group"></i></span>
+					<h3><?php esc_html_e( 'Gutenberg &amp; Block Engineering', 'anisur-portfolio' ); ?></h3>
 					<p><?php esc_html_e( 'Dynamic blocks with PHP server-side rendering, React editors and block.json — plus full site editing themes built on theme.json, templates and patterns.', 'anisur-portfolio' ); ?></p>
 				</div>
 				<div class="expertise-card">
-					<span class="card-icon">🛒</span>
-					<h4><?php esc_html_e( 'WooCommerce &amp; Performance', 'anisur-portfolio' ); ?></h4>
+					<span class="card-icon" aria-hidden="true"><i class="fa-solid fa-cart-shopping"></i></span>
+					<h3><?php esc_html_e( 'WooCommerce &amp; Performance', 'anisur-portfolio' ); ?></h3>
 					<p><?php esc_html_e( 'Store builds and rescues: 5,000-product catalogues, multi-hub fulfilment, and query tuning that took one client\'s orders page from 3 seconds to 690ms.', 'anisur-portfolio' ); ?></p>
 				</div>
 				<div class="expertise-card">
-					<span class="card-icon">⚡</span>
-					<h4><?php esc_html_e( 'Debugging &amp; Optimisation', 'anisur-portfolio' ); ?></h4>
+					<span class="card-icon" aria-hidden="true"><i class="fa-solid fa-bolt"></i></span>
+					<h3><?php esc_html_e( 'Debugging &amp; Optimisation', 'anisur-portfolio' ); ?></h3>
 					<p><?php esc_html_e( 'Plugin conflicts, migration failures and Core Web Vitals diagnosed with Query Monitor and WP_DEBUG — then fixed at the source instead of papered over.', 'anisur-portfolio' ); ?></p>
 				</div>
 			</div>
@@ -205,12 +205,12 @@ get_header();
 	<!-- STACK SECTION -->
 	<section id="stack" class="section stack-section">
 		<div class="container">
-			<h2 class="section-badge text-center"><?php esc_html_e( 'THE STACK', 'anisur-portfolio' ); ?></h2>
-			<h3 class="section-title text-center"><?php esc_html_e( 'My Tech Stack', 'anisur-portfolio' ); ?></h3>
+			<p class="section-badge text-center"><?php esc_html_e( 'THE STACK', 'anisur-portfolio' ); ?></p>
+			<h2 class="section-title text-center"><?php esc_html_e( 'My Tech Stack', 'anisur-portfolio' ); ?></h2>
 			
 			<div class="stack-grid">
 				<div class="stack-group">
-					<h5><i class="fa-solid fa-code"></i> <?php esc_html_e( 'LANGUAGES', 'anisur-portfolio' ); ?></h5>
+					<h3><i class="fa-solid fa-code"></i> <?php esc_html_e( 'LANGUAGES', 'anisur-portfolio' ); ?></h3>
 					<div class="tag-cloud">
 						<span><?php esc_html_e( 'PHP 8.x (OOP)', 'anisur-portfolio' ); ?></span>
 						<span><?php esc_html_e( 'React.js', 'anisur-portfolio' ); ?></span>
@@ -219,7 +219,7 @@ get_header();
 					</div>
 				</div>
 				<div class="stack-group">
-					<h5><i class="fa-solid fa-screwdriver-wrench"></i> <?php esc_html_e( 'TOOLS & WORKFLOW', 'anisur-portfolio' ); ?></h5>
+					<h3><i class="fa-solid fa-screwdriver-wrench"></i> <?php esc_html_e( 'TOOLS & WORKFLOW', 'anisur-portfolio' ); ?></h3>
 					<div class="tag-cloud">
 						<span><?php esc_html_e( 'Tailwind CSS', 'anisur-portfolio' ); ?></span>
 						<span><?php esc_html_e( 'Composer / NPM', 'anisur-portfolio' ); ?></span>
@@ -228,7 +228,7 @@ get_header();
 					</div>
 				</div>
 				<div class="stack-group">
-					<h5><i class="fa-brands fa-wordpress-simple"></i> <?php esc_html_e( 'WP SPECIALTY', 'anisur-portfolio' ); ?></h5>
+					<h3><i class="fa-brands fa-wordpress-simple"></i> <?php esc_html_e( 'WP SPECIALTY', 'anisur-portfolio' ); ?></h3>
 					<div class="tag-cloud">
 						<span><?php esc_html_e( 'Divi / Elementor API', 'anisur-portfolio' ); ?></span>
 						<span><?php esc_html_e( 'Gutenberg Blocks', 'anisur-portfolio' ); ?></span>
@@ -242,15 +242,15 @@ get_header();
 	<!-- HISTORY SECTION -->
 	<section id="history" class="section history-section">
 		<div class="container container-narrow">
-			<h2 class="section-badge text-center"><?php esc_html_e( 'HISTORY', 'anisur-portfolio' ); ?></h2>
-			<h3 class="section-title text-center"><?php esc_html_e( 'Professional History', 'anisur-portfolio' ); ?></h3>
+			<p class="section-badge text-center"><?php esc_html_e( 'HISTORY', 'anisur-portfolio' ); ?></p>
+			<h2 class="section-title text-center"><?php esc_html_e( 'Professional History', 'anisur-portfolio' ); ?></h2>
 
 			<div class="timeline-v2">
 				<div class="timeline-v2-item">
 					<div class="timeline-v2-marker"></div>
 					<div class="timeline-v2-content">
 						<div class="timeline-v2-header">
-							<h4><?php esc_html_e( 'Freelance WordPress Developer', 'anisur-portfolio' ); ?></h4>
+							<h3><?php esc_html_e( 'Freelance WordPress Developer', 'anisur-portfolio' ); ?></h3>
 							<span class="timeline-v2-date"><?php esc_html_e( 'Apr 2026 - Present', 'anisur-portfolio' ); ?></span>
 						</div>
 						<p class="timeline-v2-company"><?php esc_html_e( 'Self-Employed (Remote)', 'anisur-portfolio' ); ?></p>
@@ -267,7 +267,7 @@ get_header();
 					<div class="timeline-v2-marker"></div>
 					<div class="timeline-v2-content">
 						<div class="timeline-v2-header">
-							<h4><?php esc_html_e( 'WordPress Plugin Developer', 'anisur-portfolio' ); ?></h4>
+							<h3><?php esc_html_e( 'WordPress Plugin Developer', 'anisur-portfolio' ); ?></h3>
 							<span class="timeline-v2-date"><?php esc_html_e( 'Mar 2025 – Apr 2026', 'anisur-portfolio' ); ?></span>
 						</div>
 						<p class="timeline-v2-company"><?php esc_html_e( 'Zone7 (Remote)', 'anisur-portfolio' ); ?></p>
@@ -286,7 +286,7 @@ get_header();
 					<div class="timeline-v2-marker"></div>
 					<div class="timeline-v2-content">
 						<div class="timeline-v2-header">
-							<h4><?php esc_html_e( 'WordPress Developer', 'anisur-portfolio' ); ?></h4>
+							<h3><?php esc_html_e( 'WordPress Developer', 'anisur-portfolio' ); ?></h3>
 							<span class="timeline-v2-date"><?php esc_html_e( 'Jan 2024 – Feb 2025', 'anisur-portfolio' ); ?></span>
 						</div>
 						<p class="timeline-v2-company"><?php esc_html_e( 'WP Gigs (Remote)', 'anisur-portfolio' ); ?></p>
@@ -303,7 +303,7 @@ get_header();
 					<div class="timeline-v2-marker"></div>
 					<div class="timeline-v2-content">
 						<div class="timeline-v2-header">
-							<h4><?php esc_html_e( 'WordPress Theme and Plugin Developer', 'anisur-portfolio' ); ?></h4>
+							<h3><?php esc_html_e( 'WordPress Theme and Plugin Developer', 'anisur-portfolio' ); ?></h3>
 							<span class="timeline-v2-date"><?php esc_html_e( 'Feb 2023 – Dec 2023', 'anisur-portfolio' ); ?></span>
 						</div>
 						<p class="timeline-v2-company"><?php esc_html_e( 'ITclan BD', 'anisur-portfolio' ); ?></p>
@@ -319,7 +319,7 @@ get_header();
 					<div class="timeline-v2-marker"></div>
 					<div class="timeline-v2-content">
 						<div class="timeline-v2-header">
-							<h4><?php esc_html_e( 'WordPress Developer', 'anisur-portfolio' ); ?></h4>
+							<h3><?php esc_html_e( 'WordPress Developer', 'anisur-portfolio' ); ?></h3>
 							<span class="timeline-v2-date"><?php esc_html_e( 'Oct 2019 – Feb 2023', 'anisur-portfolio' ); ?></span>
 						</div>
 						<p class="timeline-v2-company"><?php esc_html_e( 'Orange Toolz', 'anisur-portfolio' ); ?></p>
@@ -335,7 +335,7 @@ get_header();
 					<div class="timeline-v2-marker"></div>
 					<div class="timeline-v2-content">
 						<div class="timeline-v2-header">
-							<h4><?php esc_html_e( 'Web Developer / Designer', 'anisur-portfolio' ); ?></h4>
+							<h3><?php esc_html_e( 'Web Developer / Designer', 'anisur-portfolio' ); ?></h3>
 							<span class="timeline-v2-date"><?php esc_html_e( 'Apr 2016 – Oct 2019', 'anisur-portfolio' ); ?></span>
 						</div>
 						<p class="timeline-v2-company"><?php esc_html_e( 'BeLocal Today (Remote) &amp; Softnio', 'anisur-portfolio' ); ?></p>
@@ -349,12 +349,12 @@ get_header();
 
 			<!-- EDUCATION SECTION -->
 			<div class="education-section mt-5">
-				<h2 class="section-badge text-center"><?php esc_html_e( 'EDUCATION', 'anisur-portfolio' ); ?></h2>
+				<p class="section-badge text-center"><?php esc_html_e( 'EDUCATION', 'anisur-portfolio' ); ?></p>
 				<div class="education-item text-center">
-					<h4><?php esc_html_e( 'Diploma in Computer Technology', 'anisur-portfolio' ); ?></h4>
+					<h3><?php esc_html_e( 'Diploma in Computer Technology', 'anisur-portfolio' ); ?></h3>
 					<p><?php esc_html_e( 'Naogaon Polytechnic Institute, Naogaon, Bangladesh | 2015', 'anisur-portfolio' ); ?></p>
 
-					<h4><?php esc_html_e( 'Coursework toward B.Sc. in Computer Science and Engineering', 'anisur-portfolio' ); ?></h4>
+					<h3><?php esc_html_e( 'Coursework toward B.Sc. in Computer Science and Engineering', 'anisur-portfolio' ); ?></h3>
 					<p><?php esc_html_e( 'Bangladesh University, Dhaka', 'anisur-portfolio' ); ?></p>
 				</div>
 			</div>
@@ -364,9 +364,9 @@ get_header();
 	<!-- WORK SECTION -->
 	<section id="work" class="section work-section">
 		<div class="container">
-			<h2 class="section-badge"><?php esc_html_e( 'WORK', 'anisur-portfolio' ); ?></h2>
-			<h3 class="section-title"><?php esc_html_e( 'Things I\'ve built and shipped', 'anisur-portfolio' ); ?></h3>
-			<p class="section-subtitle"><?php esc_html_e( 'Live client sites, published plugins and open-source projects.', 'anisur-portfolio' ); ?></p>
+			<p class="section-badge text-center"><?php esc_html_e( 'WORK', 'anisur-portfolio' ); ?></p>
+			<h2 class="section-title text-center"><?php esc_html_e( 'Things I\'ve built and shipped', 'anisur-portfolio' ); ?></h2>
+			<p class="section-subtitle text-center"><?php esc_html_e( 'Live client sites, published plugins and open-source projects.', 'anisur-portfolio' ); ?></p>
 
 			<div class="work-grid">
 				<div class="work-card">
@@ -421,9 +421,9 @@ get_header();
 	<!-- CASE STUDIES SECTION -->
 	<section id="projects" class="section projects-section">
 		<div class="container">
-			<h2 class="section-badge"><?php esc_html_e( 'CASE STUDIES', 'anisur-portfolio' ); ?></h2>
-			<h3 class="section-title"><?php esc_html_e( 'Selected Case Studies', 'anisur-portfolio' ); ?></h3>
-			<p class="section-subtitle"><?php esc_html_e( 'A glimpse into work built with precision.', 'anisur-portfolio' ); ?></p>
+			<p class="section-badge text-center"><?php esc_html_e( 'CASE STUDIES', 'anisur-portfolio' ); ?></p>
+			<h2 class="section-title text-center"><?php esc_html_e( 'Selected Case Studies', 'anisur-portfolio' ); ?></h2>
+			<p class="section-subtitle text-center"><?php esc_html_e( 'A glimpse into work built with precision.', 'anisur-portfolio' ); ?></p>
 			
 			<div class="case-studies-grid">
 				<?php
@@ -446,7 +446,7 @@ get_header();
 									<span><?php echo esc_html( $tag_label ); ?></span>
 								<?php endforeach; ?>
 							</div>
-							<h4><?php echo esc_html( $item['title'] ); ?></h4>
+							<h3><?php echo esc_html( $item['title'] ); ?></h3>
 							<p><?php echo esc_html( $item['description'] ); ?></p>
 							<a href="<?php echo esc_url( $item['link'] ); ?>" target="_blank" class="case-study-link"><?php echo esc_html( $item['link_text'] ); ?></a>
 						</div>
@@ -468,8 +468,8 @@ get_header();
 		<div class="container">
 			<div class="open-source-grid">
 				<div class="open-source-info">
-					<h2 class="section-badge"><?php esc_html_e( 'OPEN SOURCE', 'anisur-portfolio' ); ?></h2>
-					<h3 class="section-title"><?php esc_html_e( 'Plugins &amp; tools I publish', 'anisur-portfolio' ); ?></h3>
+					<p class="section-badge"><?php esc_html_e( 'OPEN SOURCE', 'anisur-portfolio' ); ?></p>
+					<h2 class="section-title"><?php esc_html_e( 'Plugins &amp; tools I publish', 'anisur-portfolio' ); ?></h2>
 					<p><?php esc_html_e( 'Since 2015 I have shipped 78 public repositories — WordPress plugins, Gutenberg blocks and TypeScript tooling. The mini-cart plugin below is the one that took off; the rest are what I build with clients every day.', 'anisur-portfolio' ); ?></p>
 
 					<div class="github-stats">
@@ -550,7 +550,7 @@ get_header();
 					<div class="testimonial-user">
 						<div class="user-avatar" style="background-image: url('https://i.pravatar.cc/150?u=fiverr'); background-size: cover;"></div>
 						<div>
-							<h6><?php esc_html_e( 'Fiverr Client', 'anisur-portfolio' ); ?></h6>
+							<h3><?php esc_html_e( 'Fiverr Client', 'anisur-portfolio' ); ?></h3>
 							<p><?php esc_html_e( 'Verified Purchase', 'anisur-portfolio' ); ?></p>
 						</div>
 					</div>
@@ -561,7 +561,7 @@ get_header();
 					<div class="testimonial-user">
 						<div class="user-avatar" style="background-image: url('https://i.pravatar.cc/150?u=upwork'); background-size: cover;"></div>
 						<div>
-							<h6><?php esc_html_e( 'Upwork Client', 'anisur-portfolio' ); ?></h6>
+							<h3><?php esc_html_e( 'Upwork Client', 'anisur-portfolio' ); ?></h3>
 							<p><?php esc_html_e( 'Project Review', 'anisur-portfolio' ); ?></p>
 						</div>
 					</div>
@@ -572,7 +572,7 @@ get_header();
 					<div class="testimonial-user">
 						<div class="user-avatar" style="background-image: url('https://i.pravatar.cc/150?u=enterprise'); background-size: cover;"></div>
 						<div>
-							<h6><?php esc_html_e( 'Enterprise Partner', 'anisur-portfolio' ); ?></h6>
+							<h3><?php esc_html_e( 'Enterprise Partner', 'anisur-portfolio' ); ?></h3>
 							<p><?php esc_html_e( 'Technical Lead', 'anisur-portfolio' ); ?></p>
 						</div>
 					</div>
@@ -586,8 +586,8 @@ get_header();
 		<div class="container">
 			<div class="contact-grid">
 				<div class="contact-intro">
-					<h2 class="section-badge"><?php esc_html_e( 'CONTACT', 'anisur-portfolio' ); ?></h2>
-					<h3 class="contact-heading"><?php esc_html_e( 'Have a project', 'anisur-portfolio' ); ?><br><span class="accent-text"><?php esc_html_e( 'in mind?', 'anisur-portfolio' ); ?></span></h3>
+					<p class="section-badge"><?php esc_html_e( 'CONTACT', 'anisur-portfolio' ); ?></p>
+					<h2 class="contact-heading"><?php esc_html_e( 'Have a project', 'anisur-portfolio' ); ?><br><span class="accent-text"><?php esc_html_e( 'in mind?', 'anisur-portfolio' ); ?></span></h2>
 					<p class="contact-lead">
 						<?php
 						esc_html_e(

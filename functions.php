@@ -187,11 +187,11 @@ function anisur_render_settings_page() {
 		</form>
 
 		<?php
-		$sent_7   = anisur_submission_count( 7, 'sent' );
-		$sent_30  = anisur_submission_count( 30, 'sent' );
-		$fail_30  = anisur_submission_count( 30, 'failed' );
-		$recent   = get_option( 'anisur_contact_recent', array() );
-		$recent   = is_array( $recent ) ? $recent : array();
+		$sent_7  = anisur_submission_count( 7, 'sent' );
+		$sent_30 = anisur_submission_count( 30, 'sent' );
+		$fail_30 = anisur_submission_count( 30, 'failed' );
+		$recent  = get_option( 'anisur_contact_recent', array() );
+		$recent  = is_array( $recent ) ? $recent : array();
 		?>
 		<hr>
 		<h2><?php esc_html_e( 'Contact form activity', 'anisur-portfolio' ); ?></h2>
@@ -288,7 +288,10 @@ function anisur_umami_snippet() {
 		return;
 	}
 
+	// The analytics snippet must stay inline so its data attributes travel with
+	// the URL, so the enqueue sniff is silenced for this line only.
 	printf(
+		// phpcs:ignore WordPress.WP.EnqueuedResources.NonEnqueuedScript -- Third-party snippet, intentionally inline.
 		'<script defer src="%s" data-website-id="%s"></script>' . "\n",
 		esc_url( 'https://cloud.umami.is/script.js' ),
 		esc_attr( $website_id )
@@ -443,14 +446,36 @@ function anisur_portfolio_favicon() {
 add_action( 'wp_head', 'anisur_portfolio_favicon', 4 );
 
 /**
+ * Preload the display typefaces so the first paint is not waiting on them.
+ *
+ * @return void
+ */
+function anisur_portfolio_preload_fonts() {
+	$fonts = array(
+		'fraunces-normal-latin.woff2',
+		'fraunces-italic-latin.woff2',
+		'intertight-normal-latin.woff2',
+	);
+
+	foreach ( $fonts as $font ) {
+		printf(
+			'<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' . "\n",
+			esc_url( get_template_directory_uri() . '/assets/fonts/' . $font )
+		);
+	}
+}
+add_action( 'wp_head', 'anisur_portfolio_preload_fonts', 2 );
+
+/**
  * Enqueue scripts and styles.
  */
 function anisur_portfolio_scripts() {
-	// Main Stylesheet (version from file mtime so CSS edits bust the browser cache).
-	wp_enqueue_style( 'anisur-main-style', get_template_directory_uri() . '/assets/css/main.css', array(), (string) filemtime( get_template_directory() . '/assets/css/main.css' ) );
+	// Self-hosted typefaces (Fraunces, Inter Tight, JetBrains Mono) — no
+	// third-party font request. Loaded first so main.css can build on them.
+	wp_enqueue_style( 'anisur-fonts', get_template_directory_uri() . '/assets/css/fonts.css', array(), (string) filemtime( get_template_directory() . '/assets/css/fonts.css' ) );
 
-	// Google Fonts: Outfit (Headings), Inter (Body), JetBrains Mono (Code).
-	wp_enqueue_style( 'anisur-google-fonts', 'https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@400;500;700;800&display=swap', array(), '1.0.0' );
+	// Main Stylesheet (version from file mtime so CSS edits bust the browser cache).
+	wp_enqueue_style( 'anisur-main-style', get_template_directory_uri() . '/assets/css/main.css', array( 'anisur-fonts' ), (string) filemtime( get_template_directory() . '/assets/css/main.css' ) );
 
 	// Font Awesome for Social Icons.
 	wp_enqueue_style( 'font-awesome', 'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css', array(), '6.0.0' );
@@ -890,7 +915,7 @@ function anisur_send_contact_email() {
 				'timeout'             => 4,
 				'limit_response_size' => 8192,
 				'user-agent'          => 'AnisurPortfolio/1.0 (+' . home_url( '/' ) . ')',
-				'body'    => array(
+				'body'                => array(
 					'secret'   => $recaptcha_secret,
 					'response' => $recaptcha,
 					'remoteip' => isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '',

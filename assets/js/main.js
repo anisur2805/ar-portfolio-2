@@ -208,7 +208,16 @@ document.addEventListener('DOMContentLoaded', () => {
 		revealElements.forEach(el => {
 			el.style.opacity = '0';
 			el.style.transform = 'translateY(20px)';
-			el.style.transition = 'all 0.6s cubic-bezier(0.4, 0, 0.2, 1)';
+			el.style.transition = 'opacity .7s cubic-bezier(.22,.61,.36,1), transform .7s cubic-bezier(.22,.61,.36,1)';
+
+			// Stagger siblings so a row of cards arrives as a ripple, not a wall.
+			const siblings = el.parentElement ? Array.from(el.parentElement.children) : [];
+			const position = siblings.indexOf(el);
+
+			if (position > 0) {
+				el.style.transitionDelay = Math.min(position, 6) * 70 + 'ms';
+			}
+
 			revealObserver.observe(el);
 		});
 

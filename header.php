@@ -14,13 +14,16 @@
 	<link rel="profile" href="https://gmpg.org/xfn/11">
 	<script>
 	/* Resolve the colour theme before first paint, otherwise the page flashes
-		the wrong background while the stylesheet loads. */
+	the wrong background while the stylesheet loads. Light is the default;
+	dark follows the stored choice, then the operating system preference. */
 	(function () {
 		try {
 			var stored = window.localStorage.getItem('anisur-theme');
 			if (stored === 'light' || stored === 'dark') {
 				document.documentElement.setAttribute('data-theme', stored);
-			} else if (window.matchMedia('(prefers-color-scheme: light)').matches) {
+			} else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+				document.documentElement.setAttribute('data-theme', 'dark');
+			} else {
 				document.documentElement.setAttribute('data-theme', 'light');
 			}
 		} catch (e) {}
