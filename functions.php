@@ -889,7 +889,7 @@ function anisur_send_contact_email() {
 			array(
 				'timeout'             => 4,
 				'limit_response_size' => 8192,
-				'user-agent'          => 'AnisurPortfolio/1.0 (+https://portfolio.clandevs.com)',
+				'user-agent'          => 'AnisurPortfolio/1.0 (+' . home_url( '/' ) . ')',
 				'body'    => array(
 					'secret'   => $recaptcha_secret,
 					'response' => $recaptcha,
