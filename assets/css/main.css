@@ -1598,8 +1598,9 @@ between them would be preserved by <pre> and double every line gap. */
 	overflow: hidden;
 }
 
+/* The banner is inserted before the form, so the space belongs below it. */
 .contact-success {
-	margin-top: 18px;
+	margin: 0 0 20px;
 	padding: 14px 16px;
 	border: 1px solid var(--accent-line);
 	border-radius: var(--radius-input);
@@ -1970,6 +1971,11 @@ between them would be preserved by <pre> and double every line gap. */
 @media (max-width: 640px) {
 	.header-cta {
 		display: none;
+	}
+
+	/* The CTA is gone, so the toggle has to take over pushing the rest right. */
+	.theme-toggle {
+		margin-left: auto;
 	}
 
 	.footer-grid {
