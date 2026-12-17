@@ -32,8 +32,8 @@ get_header();
 						<dd><?php esc_html_e( 'Joypurhat, Bangladesh &middot; GMT+6', 'anisur-portfolio' ); ?></dd>
 					</div>
 					<div>
-						<dt><?php esc_html_e( 'Reply', 'anisur-portfolio' ); ?></dt>
-						<dd><?php esc_html_e( 'within one business day', 'anisur-portfolio' ); ?></dd>
+						<dt><?php esc_html_e( 'Response', 'anisur-portfolio' ); ?></dt>
+						<dd class="hero-facts__promise"><span class="hero-facts__dot" aria-hidden="true"></span><?php esc_html_e( 'Within one business day', 'anisur-portfolio' ); ?></dd>
 					</div>
 				</dl>
 

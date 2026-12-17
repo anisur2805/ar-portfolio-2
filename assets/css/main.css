@@ -618,6 +618,25 @@ html[data-theme="dark"] .theme-toggle .theme-icon-dark {
 	font-size: 0.95rem;
 }
 
+/* The response promise is the selling point, so it gets the accent. */
+.hero-facts__promise {
+	display: flex;
+	align-items: center;
+	gap: 9px;
+	color: var(--accent) !important;
+	font-weight: 500;
+}
+
+.hero-facts__dot {
+	flex: 0 0 auto;
+	width: 7px;
+	height: 7px;
+	border-radius: 50%;
+	background: var(--accent);
+	box-shadow: 0 0 0 0 var(--accent-line);
+	animation: pulse-ring 2.6s infinite;
+}
+
 .hero-cta {
 	display: flex;
 	flex-wrap: wrap;
