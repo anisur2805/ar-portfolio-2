@@ -816,7 +816,7 @@ function anisur_load_more_portfolio() {
 							<span><?php echo esc_html( $tag ); ?></span>
 						<?php endforeach; ?>
 					</div>
-					<h4><?php echo esc_html( $item['title'] ); ?></h4>
+					<h3 class="case-study-title"><?php echo esc_html( $item['title'] ); ?></h3>
 					<p><?php echo esc_html( $item['description'] ); ?></p>
 					<a href="<?php echo esc_url( $item['link'] ); ?>" target="_blank" class="case-study-link"><?php echo esc_html( $item['link_text'] ); ?></a>
 				</div>

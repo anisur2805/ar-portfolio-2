@@ -1,9 +1,11 @@
 /*
  * Anisur Portfolio — editorial theme.
  *
- * Visual language borrowed from the editorial/serif direction of
- * https://mentorship.bd/ : a pale canvas, hairline rules, Fraunces display
- * type with teal italic accents, pill buttons and restrained motion.
+ * Direction: the editorial/serif language of https://mentorship.bd/ — a pale
+ * canvas, hairline rules, Fraunces display type with teal italic accents.
+ * The rules that keep it from looking generated: **one** section-head pattern
+ * (numbered, left-aligned, with a rule running to the edge), almost no boxed
+ * cards, and layout that changes from section to section.
  * Dark mode is a full twin of the same system, not an afterthought.
  */
 
@@ -46,21 +48,20 @@
 
 	/* Layout */
 	--container: 1140px;
-	--container-narrow: 860px;
-	--section-y: clamp(72px, 8.5vw, 126px);
-	--section-y-sm: clamp(44px, 5vw, 78px);
+	--container-narrow: 880px;
+	--section-y: clamp(72px, 8vw, 118px);
+	--section-y-sm: clamp(44px, 5vw, 74px);
 	--header-h: 76px;
 	--pad: clamp(18px, 4.5vw, 56px);
 
 	/* Shape */
 	--radius-pill: 100px;
-	--radius-card: 10px;
+	--radius-card: 8px;
 	--radius-input: 8px;
 
 	/* Motion */
 	--ease: cubic-bezier(0.22, 0.61, 0.36, 1);
 	--transition: all 0.25s var(--ease);
-	--transition-slow: all 0.6s var(--ease);
 }
 
 html[data-theme="dark"] {
@@ -130,9 +131,16 @@ a {
 	transition: color 0.2s var(--ease);
 }
 
-ul {
+ul,
+dl,
+dd,
+figure,
+blockquote {
 	margin: 0;
 	padding: 0;
+}
+
+ul {
 	list-style: none;
 }
 
@@ -188,17 +196,14 @@ p {
 	display: block;
 }
 
-.text-center {
-	text-align: center;
-}
-
-.mt-5 {
-	margin-top: 40px;
-}
-
 /* The teal accent phrase inside a heading. */
 .accent-text {
 	color: var(--accent);
+}
+
+.head__title .accent-text,
+.philosophy-title .accent-text {
+	font-style: italic;
 }
 
 .skip-link {
@@ -218,10 +223,51 @@ p {
 }
 
 /* ==========================================================================
-   3. Editorial primitives
+   3. Section head — one pattern, numbered, with a rule to the edge
    ========================================================================== */
 
-/* Eyebrow pill — the little outlined label above every section title. */
+.head {
+	margin-bottom: clamp(36px, 4vw, 62px);
+}
+
+.head__label {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	margin-bottom: 18px;
+	color: var(--muted-2);
+	font-family: var(--font-mono);
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: 0.2em;
+	line-height: 1.4;
+	text-transform: uppercase;
+}
+
+.head__label::after {
+	content: "";
+	flex: 1;
+	border-top: 1px solid var(--hairline);
+}
+
+.head__num {
+	color: var(--accent);
+}
+
+.head__title {
+	max-width: 24ch;
+	font-size: clamp(1.85rem, 3.7vw, 2.85rem);
+	line-height: 1.08;
+}
+
+.head__note {
+	max-width: 60ch;
+	margin-top: 16px;
+	color: var(--muted);
+	font-size: 1.02rem;
+}
+
+/* The 404 page keeps the small outlined pill. */
 .section-badge {
 	display: inline-flex;
 	align-items: center;
@@ -249,45 +295,8 @@ p {
 	flex: 0 0 auto;
 }
 
-.section-title {
-	margin: 0;
-	font-size: clamp(1.85rem, 3.9vw, 2.95rem);
-	line-height: 1.08;
-}
-
-.section-title .accent-text,
-.hero-title .accent-text,
-.philosophy-title .accent-text,
-.contact-heading .accent-text,
-.case-study-card h4 .accent-text {
-	font-style: italic;
-}
-
-.section-subtitle {
-	margin: 18px auto 0;
-	max-width: 62ch;
-	color: var(--muted);
-	font-size: 1.04rem;
-}
-
-.section-info {
-	margin-bottom: clamp(38px, 4vw, 62px);
-}
-
-.section-info .section-title,
-.section-info .section-subtitle {
-	margin-left: auto;
-	margin-right: auto;
-}
-
-/* Hairline band used for the stat strips. */
-.hairline-grid {
-	border-top: 1px solid var(--hairline);
-	border-bottom: 1px solid var(--hairline);
-}
-
 /* ==========================================================================
-   4. Buttons
+   4. Buttons + links
    ========================================================================== */
 
 .btn {
@@ -295,7 +304,7 @@ p {
 	align-items: center;
 	justify-content: center;
 	gap: 9px;
-	padding: 16px 28px;
+	padding: 15px 27px;
 	border: 1px solid transparent;
 	border-radius: var(--radius-pill);
 	background: transparent;
@@ -349,23 +358,22 @@ p {
 	width: 100%;
 }
 
-.accent-link,
+.text-link,
 .case-study-link {
 	display: inline-flex;
 	align-items: center;
 	gap: 8px;
-	padding: 11px 20px;
-	border: 1px solid var(--hairline-strong);
-	border-radius: var(--radius-pill);
+	padding-bottom: 5px;
+	border-bottom: 1px solid var(--hairline-strong);
 	color: var(--ink);
 	font-size: 12px;
 	font-weight: 600;
 	letter-spacing: 0.14em;
 	text-transform: uppercase;
-	transition: background-color 0.2s var(--ease), color 0.2s var(--ease), border-color 0.2s var(--ease);
+	transition: color 0.2s var(--ease), border-color 0.2s var(--ease);
 }
 
-.accent-link:hover,
+.text-link:hover,
 .case-study-link:hover {
 	border-color: var(--accent);
 	color: var(--accent);
@@ -521,7 +529,7 @@ html[data-theme="dark"] .theme-toggle .theme-icon-dark {
 
 .hero-section {
 	position: relative;
-	padding: clamp(64px, 8vw, 116px) 0 clamp(58px, 7vw, 104px);
+	padding: clamp(60px, 7.5vw, 108px) 0 clamp(56px, 6.5vw, 96px);
 	background-image: radial-gradient(var(--dot) 1px, transparent 1.4px);
 	background-size: 22px 22px;
 	background-position: 0 0;
@@ -575,26 +583,49 @@ html[data-theme="dark"] .theme-toggle .theme-icon-dark {
 
 .hero-title {
 	margin: 0;
-	font-size: clamp(2.4rem, 4.9vw, 3.95rem);
-	line-height: 1.06;
-	letter-spacing: -0.022em;
+	font-size: clamp(2.45rem, 5vw, 4rem);
+	line-height: 1.04;
+	letter-spacing: -0.024em;
 }
 
 .hero-description {
-	margin-top: 26px;
-	max-width: 54ch;
+	margin-top: 24px;
+	max-width: 52ch;
 	color: var(--muted);
-	font-size: 1.13rem;
+	font-size: 1.12rem;
+}
+
+.hero-facts {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 18px 44px;
+	margin-top: 30px;
+	padding-top: 20px;
+	border-top: 1px solid var(--hairline);
+}
+
+.hero-facts dt {
+	color: var(--muted-2);
+	font-family: var(--font-mono);
+	font-size: 10.5px;
+	letter-spacing: 0.16em;
+	text-transform: uppercase;
+}
+
+.hero-facts dd {
+	margin-top: 4px;
+	color: var(--ink);
+	font-size: 0.95rem;
 }
 
 .hero-cta {
 	display: flex;
 	flex-wrap: wrap;
 	gap: 12px;
-	margin-top: 36px;
+	margin-top: 32px;
 }
 
-/* The decorative code panel, restyled as an editorial card. */
+/* The decorative code panel. */
 .code-block {
 	border: 1px solid var(--hairline);
 	border-radius: var(--radius-card);
@@ -718,7 +749,7 @@ between them would be preserved by <pre> and double every line gap. */
 }
 
 .stat-item {
-	padding: clamp(28px, 3.4vw, 44px) 20px;
+	padding: clamp(26px, 3.2vw, 42px) 20px;
 	border-right: 1px solid var(--hairline);
 	text-align: center;
 }
@@ -762,7 +793,7 @@ between them would be preserved by <pre> and double every line gap. */
 	align-items: center;
 	justify-content: center;
 	gap: 10px;
-	margin-bottom: 28px;
+	margin-bottom: 26px;
 	color: var(--muted-2);
 	font-size: 11px;
 	font-weight: 600;
@@ -779,7 +810,7 @@ between them would be preserved by <pre> and double every line gap. */
 	flex-wrap: wrap;
 	align-items: center;
 	justify-content: center;
-	gap: 14px 36px;
+	gap: 12px 34px;
 }
 
 .logo-item {
@@ -824,13 +855,14 @@ between them would be preserved by <pre> and double every line gap. */
 }
 
 .philosophy-title {
-	margin: 0;
+	margin-top: 18px;
 	font-size: clamp(1.75rem, 3.2vw, 2.45rem);
 	line-height: 1.12;
 }
 
 .philosophy-content p {
 	color: var(--muted);
+	font-size: 1.05rem;
 }
 
 .philosophy-content p + p {
@@ -838,7 +870,7 @@ between them would be preserved by <pre> and double every line gap. */
 }
 
 /* ==========================================================================
-   10. Expertise
+   10. Expertise — numbered rows, no boxes
    ========================================================================== */
 
 .expertise-section {
@@ -847,40 +879,41 @@ between them would be preserved by <pre> and double every line gap. */
 
 .expertise-grid {
 	display: grid;
-	grid-template-columns: repeat(4, 1fr);
-	gap: clamp(22px, 2.6vw, 38px);
+	grid-template-columns: repeat(2, 1fr);
+	gap: clamp(28px, 3.4vw, 52px) clamp(30px, 4vw, 76px);
 }
 
-.expertise-card {
-	padding-top: 24px;
+.expertise-row {
+	display: grid;
+	grid-template-columns: 30px 1fr;
+	gap: 4px 16px;
+	padding-top: 20px;
 	border-top: 1px solid var(--hairline-strong);
 }
 
-.card-icon {
-	display: inline-flex;
-	align-items: center;
-	justify-content: center;
-	width: 40px;
-	height: 40px;
-	border: 1px solid var(--hairline-strong);
-	border-radius: var(--radius-pill);
+.expertise-row__num {
+	grid-row: 1 / span 2;
+	padding-top: 5px;
 	color: var(--accent);
-	font-size: 15px;
+	font-family: var(--font-mono);
+	font-size: 11px;
+	letter-spacing: 0.1em;
 }
 
-.expertise-card h4 {
-	margin: 16px 0 10px;
-	font-size: 1.24rem;
+.expertise-row__title {
+	font-size: 1.32rem;
 	line-height: 1.24;
 }
 
-.expertise-card p {
+.expertise-row__body {
+	grid-column: 2;
+	margin-top: 4px;
 	color: var(--muted);
 	font-size: 0.97rem;
 }
 
 /* ==========================================================================
-   11. Stack
+   11. Stack — a spec sheet
    ========================================================================== */
 
 .stack-section {
@@ -888,54 +921,51 @@ between them would be preserved by <pre> and double every line gap. */
 	border-bottom: 1px solid var(--hairline);
 }
 
-.stack-section .section-title {
-	text-align: center;
+.spec {
+	border-top: 1px solid var(--hairline);
 }
 
-.stack-grid {
+.spec__row {
 	display: grid;
-	grid-template-columns: repeat(3, 1fr);
-	gap: 22px;
-	margin-top: clamp(34px, 4vw, 56px);
+	grid-template-columns: minmax(190px, 250px) 1fr;
+	gap: 20px 32px;
+	padding: 26px 0;
+	border-bottom: 1px solid var(--hairline);
 }
 
-.stack-group {
-	padding: 28px;
-	border: 1px solid var(--hairline);
-	border-radius: var(--radius-card);
-	background: var(--surface-2);
-	box-shadow: var(--shadow-soft);
-}
-
-.stack-group h5 {
+.spec dt {
 	display: flex;
 	align-items: center;
-	gap: 9px;
-	font-family: var(--font-sans);
-	font-size: 11.5px;
+	gap: 10px;
+	color: var(--ink);
+	font-family: var(--font-mono);
+	font-size: 11px;
 	font-weight: 600;
 	letter-spacing: 0.16em;
 	text-transform: uppercase;
-	color: var(--ink);
 }
 
-.stack-group h5 i {
+.spec dt i {
 	color: var(--accent);
 }
 
-.tag-cloud {
+.spec dd {
 	display: flex;
 	flex-wrap: wrap;
-	gap: 8px;
-	margin-top: 18px;
+	gap: 10px 28px;
 }
 
-.tag-cloud span {
-	padding: 6px 13px;
-	border: 1px solid var(--hairline);
-	border-radius: var(--radius-pill);
+.spec dd span {
+	position: relative;
 	color: var(--muted);
-	font-size: 12.5px;
+	font-size: 1rem;
+}
+
+.spec dd span + span::before {
+	content: "\00b7";
+	position: absolute;
+	left: -16px;
+	color: var(--muted-2);
 }
 
 /* ==========================================================================
@@ -946,12 +976,7 @@ between them would be preserved by <pre> and double every line gap. */
 	background: var(--canvas);
 }
 
-.history-section .section-title {
-	text-align: center;
-}
-
 .timeline-v2 {
-	margin-top: clamp(40px, 5vw, 70px);
 	border-top: 1px solid var(--hairline);
 }
 
@@ -980,8 +1005,7 @@ between them would be preserved by <pre> and double every line gap. */
 	gap: 8px 20px;
 }
 
-.timeline-v2-header h4 {
-	margin: 0;
+.timeline-v2-header h3 {
 	font-size: 1.4rem;
 	line-height: 1.2;
 }
@@ -1014,17 +1038,17 @@ between them would be preserved by <pre> and double every line gap. */
 }
 
 .education-section {
-	margin-top: clamp(48px, 5vw, 76px);
-	padding-top: clamp(40px, 4vw, 62px);
+	margin-top: clamp(44px, 5vw, 72px);
+	padding-top: clamp(36px, 4vw, 56px);
 	border-top: 1px solid var(--hairline);
 }
 
 .education-item {
-	max-width: 760px;
-	margin: 0 auto;
+	max-width: 720px;
+	margin-top: 22px;
 }
 
-.education-item h4 {
+.education-item h3 {
 	font-size: 1.16rem;
 }
 
@@ -1034,12 +1058,12 @@ between them would be preserved by <pre> and double every line gap. */
 	font-size: 0.95rem;
 }
 
-.education-item h4 + p + h4 {
+.education-item h3 + p + h3 {
 	margin-top: 30px;
 }
 
 /* ==========================================================================
-   13. Work
+   13. Work — three columns, hairline rows
    ========================================================================== */
 
 .work-section {
@@ -1050,37 +1074,26 @@ between them would be preserved by <pre> and double every line gap. */
 .work-grid {
 	display: grid;
 	grid-template-columns: repeat(3, 1fr);
-	gap: 22px;
-	margin-top: clamp(34px, 4vw, 56px);
+	gap: clamp(24px, 3vw, 56px);
 }
 
-.work-card {
-	padding: 28px;
-	border: 1px solid var(--hairline);
-	border-radius: var(--radius-card);
-	background: var(--surface-2);
-	box-shadow: var(--shadow-soft);
-}
-
-.work-card-label {
-	display: inline-block;
+.work-col__label {
+	padding-bottom: 14px;
+	border-bottom: 1px solid var(--hairline-strong);
 	color: var(--accent);
+	font-family: var(--font-mono);
 	font-size: 11px;
 	font-weight: 600;
 	letter-spacing: 0.16em;
 	text-transform: uppercase;
 }
 
-.work-list {
-	margin-top: 16px;
-}
-
 .work-list li {
 	display: flex;
 	align-items: center;
 	gap: 11px;
-	padding: 11px 0;
-	border-top: 1px solid var(--hairline);
+	padding: 13px 0;
+	border-bottom: 1px solid var(--hairline);
 	color: var(--muted);
 	font-size: 0.96rem;
 }
@@ -1111,7 +1124,7 @@ between them would be preserved by <pre> and double every line gap. */
 }
 
 /* ==========================================================================
-   14. Case studies
+   14. Case studies — featured lead, no card frames
    ========================================================================== */
 
 .projects-section {
@@ -1121,31 +1134,28 @@ between them would be preserved by <pre> and double every line gap. */
 .case-studies-grid {
 	display: grid;
 	grid-template-columns: repeat(3, 1fr);
-	gap: clamp(20px, 2.4vw, 30px);
-	margin-top: clamp(34px, 4vw, 58px);
+	gap: clamp(26px, 3vw, 46px) clamp(20px, 2.4vw, 32px);
 }
 
 .case-study-card {
 	display: flex;
 	flex-direction: column;
-	border: 1px solid var(--hairline);
-	border-radius: var(--radius-card);
-	background: var(--surface);
-	box-shadow: var(--shadow-soft);
-	overflow: hidden;
-	transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease), border-color 0.35s var(--ease);
 }
 
-.case-study-card:hover {
-	transform: translateY(-4px);
-	border-color: var(--accent-line);
-	box-shadow: var(--shadow-card);
+.case-study-card:first-child {
+	grid-column: span 2;
 }
 
 .case-study-image {
 	aspect-ratio: 16 / 10;
 	overflow: hidden;
+	border: 1px solid var(--hairline);
+	border-radius: var(--radius-card);
 	background: var(--surface-3);
+}
+
+.case-study-card:first-child .case-study-image {
+	aspect-ratio: 21 / 9;
 }
 
 .case-study-image img {
@@ -1156,51 +1166,58 @@ between them would be preserved by <pre> and double every line gap. */
 }
 
 .case-study-card:hover .case-study-image img {
-	transform: scale(1.04);
+	transform: scale(1.03);
 }
 
 .case-study-content {
 	display: flex;
 	flex-direction: column;
-	gap: 13px;
-	padding: 24px 26px 28px;
+	gap: 12px;
+	padding-top: 16px;
 	flex: 1;
 }
 
 .case-study-meta {
 	display: flex;
 	flex-wrap: wrap;
-	gap: 7px;
-}
-
-.case-study-meta span {
-	padding: 4px 10px;
-	border: 1px solid var(--hairline);
-	border-radius: var(--radius-pill);
+	gap: 14px;
 	color: var(--muted-2);
 	font-family: var(--font-mono);
 	font-size: 10px;
-	letter-spacing: 0.12em;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
 }
 
-.case-study-card h4 {
-	margin: 0;
+.case-study-meta span + span::before {
+	content: "\00b7";
+	margin-right: 14px;
+	color: var(--hairline-strong);
+}
+
+.case-study-title {
 	font-size: 1.3rem;
 	line-height: 1.22;
 }
 
+.case-study-card:first-child .case-study-title {
+	font-size: clamp(1.5rem, 2.4vw, 2.05rem);
+}
+
 .case-study-card p {
 	flex: 1;
+	max-width: 62ch;
 	color: var(--muted);
 	font-size: 0.95rem;
 }
 
 .case-study-link {
 	align-self: flex-start;
+	margin-top: 4px;
 }
 
-#load-more-container {
-	margin-top: 40px;
+.load-more {
+	margin-top: 46px;
+	text-align: center;
 }
 
 /* ==========================================================================
@@ -1219,10 +1236,14 @@ between them would be preserved by <pre> and double every line gap. */
 	align-items: center;
 }
 
-.open-source-info > p {
-	margin-top: 18px;
+.open-source-info > p:not(.head__label) {
 	max-width: 52ch;
+	margin-top: 18px;
 	color: var(--muted);
+}
+
+.open-source-info .head__title {
+	margin-top: 2px;
 }
 
 .github-stats {
@@ -1365,85 +1386,60 @@ between them would be preserved by <pre> and double every line gap. */
 }
 
 /* ==========================================================================
-   16. Testimonials
+   16. Voices — quotes with rules between them, no cards
    ========================================================================== */
 
 .testimonials-section {
 	background: var(--canvas);
 }
 
-.testimonial-grid-v2 {
+.quotes {
 	display: grid;
 	grid-template-columns: repeat(3, 1fr);
-	gap: clamp(20px, 2.4vw, 30px);
+	border-top: 1px solid var(--hairline);
 }
 
-.testimonial-item {
-	position: relative;
-	padding: clamp(30px, 3.4vw, 44px) clamp(24px, 2.6vw, 34px);
-	border: 1px solid var(--hairline);
-	border-radius: var(--radius-card);
-	background: var(--surface);
-	box-shadow: var(--shadow-soft);
-	text-align: center;
+.quote {
+	padding: clamp(28px, 3.2vw, 42px) clamp(20px, 2.6vw, 36px);
+	border-right: 1px solid var(--hairline);
 }
 
-.testimonial-item::before {
-	content: "\201C";
-	position: absolute;
-	top: 12px;
-	left: 50%;
-	transform: translateX(-50%);
+.quote:last-child {
+	border-right: 0;
+}
+
+.quote .stars {
+	margin-bottom: 16px;
 	color: var(--accent);
-	font-family: var(--font-serif);
-	font-size: 62px;
-	line-height: 1;
-	opacity: 0.32;
-}
-
-.stars {
-	margin-bottom: 18px;
-	color: var(--accent);
-	font-size: 14px;
+	font-size: 13px;
 	letter-spacing: 0.22em;
 }
 
-.testimonial-item > p {
-	position: relative;
+.quote blockquote {
 	color: var(--ink-soft);
 	font-family: var(--font-serif);
-	font-size: 1.08rem;
-	line-height: 1.6;
+	font-size: 1.12rem;
+	line-height: 1.55;
 }
 
-.testimonial-user {
+.quote figcaption {
 	display: flex;
-	align-items: center;
-	justify-content: center;
-	gap: 13px;
-	margin-top: 26px;
+	flex-direction: column;
+	gap: 3px;
+	margin-top: 22px;
 }
 
-.user-avatar {
-	flex: 0 0 auto;
-	width: 44px;
-	height: 44px;
-	border-radius: 50%;
-	background-size: cover;
-	background-position: center;
+.quote__name {
+	font-family: var(--font-serif);
+	font-size: 1rem;
+	color: var(--ink);
 }
 
-.testimonial-user h6 {
-	margin: 0;
-	font-size: 1.04rem;
-}
-
-.testimonial-user p {
-	margin-top: 3px;
+.quote__role {
 	color: var(--muted-2);
 	font-family: var(--font-mono);
 	font-size: 10.5px;
-	letter-spacing: 0.12em;
+	letter-spacing: 0.14em;
 	text-transform: uppercase;
 }
 
@@ -1463,20 +1459,14 @@ between them would be preserved by <pre> and double every line gap. */
 	align-items: start;
 }
 
-.contact-heading {
-	margin: 0;
-	font-size: clamp(1.9rem, 4vw, 2.8rem);
-	line-height: 1.08;
-}
-
 .contact-lead {
-	margin-top: 18px;
 	max-width: 46ch;
 	color: var(--muted);
+	font-size: 1.05rem;
 }
 
 .contact-channels {
-	margin-top: 32px;
+	margin-top: 30px;
 }
 
 .contact-channels li {
@@ -1562,6 +1552,10 @@ between them would be preserved by <pre> and double every line gap. */
 
 .req-mark {
 	color: #c0392b;
+}
+
+.opt-note {
+	opacity: 0.7;
 }
 
 .contact-form input[type="text"],
@@ -1843,21 +1837,35 @@ between them would be preserved by <pre> and double every line gap. */
 		max-width: 620px;
 	}
 
-	.expertise-grid {
+	.case-studies-grid {
 		grid-template-columns: repeat(2, 1fr);
 	}
 
-	.stack-grid,
-	.work-grid,
-	.case-studies-grid,
-	.testimonial-grid-v2 {
-		grid-template-columns: repeat(2, 1fr);
+	.case-study-card:first-child {
+		grid-column: span 2;
+	}
+
+	.quotes {
+		grid-template-columns: 1fr;
+	}
+
+	.quote {
+		border-right: 0;
+		border-bottom: 1px solid var(--hairline);
+	}
+
+	.quote:last-child {
+		border-bottom: 0;
 	}
 
 	.geography-grid,
 	.open-source-grid,
 	.contact-grid {
 		grid-template-columns: 1fr;
+	}
+
+	.work-grid {
+		grid-template-columns: repeat(2, 1fr);
 	}
 
 	.footer-grid {
@@ -1892,13 +1900,12 @@ between them would be preserved by <pre> and double every line gap. */
 	.nav-list {
 		flex-direction: column;
 		align-items: flex-start;
-		gap: 15px;
+		gap: 10px;
 	}
 
 	.nav-list a {
 		font-size: 13px;
 		padding: 6px 0;
-		display: inline-block;
 	}
 
 	.nav-resume-link {
@@ -1924,11 +1931,18 @@ between them would be preserved by <pre> and double every line gap. */
 		border-bottom: 1px solid var(--hairline);
 	}
 
+	.expertise-grid,
 	.case-studies-grid,
-	.testimonial-grid-v2,
-	.stack-grid,
 	.work-grid {
 		grid-template-columns: 1fr;
+	}
+
+	.case-study-card:first-child {
+		grid-column: span 1;
+	}
+
+	.case-study-card:first-child .case-study-image {
+		aspect-ratio: 16 / 10;
 	}
 
 	.timeline-v2-item {
@@ -1945,6 +1959,11 @@ between them would be preserved by <pre> and double every line gap. */
 		grid-template-columns: 1fr;
 		gap: 22px;
 		text-align: left;
+	}
+
+	.spec__row {
+		grid-template-columns: 1fr;
+		gap: 14px;
 	}
 }
 
@@ -1969,10 +1988,6 @@ between them would be preserved by <pre> and double every line gap. */
 	.hero-cta .btn {
 		flex: 1 1 auto;
 		justify-content: center;
-	}
-
-	.expertise-grid {
-		grid-template-columns: 1fr;
 	}
 
 	.contribution-card {

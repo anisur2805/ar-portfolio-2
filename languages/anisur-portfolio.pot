@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-16T13:27:36+00:00\n"
+"POT-Creation-Date: 2026-12-16T17:08:44+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: anisur-portfolio\n"
@@ -74,17 +74,17 @@ msgid "Crafting high-performance WordPress systems and enterprise-grade plugin a
 msgstr ""
 
 #: footer.php:23
-#: index.php:626
+#: index.php:644
 msgid "GitHub"
 msgstr ""
 
 #: footer.php:24
-#: index.php:627
+#: index.php:645
 msgid "LinkedIn"
 msgstr ""
 
 #: footer.php:25
-#: index.php:628
+#: index.php:646
 msgid "Twitter"
 msgstr ""
 
@@ -113,12 +113,12 @@ msgid "History"
 msgstr ""
 
 #: footer.php:43
-#: index.php:589
+#: index.php:603
 msgid "CONTACT"
 msgstr ""
 
 #: footer.php:45
-#: index.php:606
+#: index.php:624
 msgid "anisur2805@gmail.com"
 msgstr ""
 
@@ -232,12 +232,12 @@ msgid "When"
 msgstr ""
 
 #: functions.php:224
-#: index.php:635
+#: index.php:653
 msgid "Name"
 msgstr ""
 
 #: functions.php:225
-#: index.php:647
+#: index.php:665
 msgid "Subject"
 msgstr ""
 
@@ -253,60 +253,60 @@ msgstr ""
 msgid "Failed"
 msgstr ""
 
-#: functions.php:381
+#: functions.php:384
 msgid "Senior WordPress Developer and Architect building custom plugins, Gutenberg blocks and WooCommerce stores. 7+ years, 200+ sites, and measurable performance wins for clients in the US, UK and Germany."
 msgstr ""
 
-#: functions.php:388
-#: functions.php:395
+#: functions.php:391
+#: functions.php:398
 msgid "Anisur Rahman \\u{2014} Senior WordPress Developer & Architect"
 msgstr ""
 
-#: functions.php:413
+#: functions.php:416
 msgid "Senior WordPress Developer & Architect"
 msgstr ""
 
-#: functions.php:414
+#: functions.php:417
 msgid "WordPress developer with 7+ years building custom plugins, Gutenberg blocks and WooCommerce stores for clients in the US, UK and Germany."
 msgstr ""
 
-#: functions.php:538
+#: functions.php:541
 msgid "Primary Menu"
 msgstr ""
 
-#: functions.php:566
+#: functions.php:569
 msgid "Seera Theme Settings"
 msgstr ""
 
-#: functions.php:568
+#: functions.php:571
 msgid "Customize your Seera portfolio theme."
 msgstr ""
 
-#: functions.php:576
+#: functions.php:579
 msgid "Hero Section"
 msgstr ""
 
-#: functions.php:649
+#: functions.php:652
 msgid "Statistics"
 msgstr ""
 
-#: functions.php:691
+#: functions.php:694
 msgid "Contact Information"
 msgstr ""
 
-#: functions.php:757
+#: functions.php:760
 msgid "reCAPTCHA v3 Site Key"
 msgstr ""
 
-#: functions.php:758
+#: functions.php:761
 msgid "Get keys from Google reCAPTCHA admin console and paste the site key here."
 msgstr ""
 
-#: functions.php:774
+#: functions.php:777
 msgid "reCAPTCHA v3 Secret Key"
 msgstr ""
 
-#: functions.php:775
+#: functions.php:778
 msgid "Secret key used on the server to verify reCAPTCHA tokens."
 msgstr ""
 
@@ -319,7 +319,7 @@ msgid "HOME"
 msgstr ""
 
 #: header.php:53
-#: index.php:367
+#: index.php:384
 msgid "WORK"
 msgstr ""
 
@@ -328,12 +328,12 @@ msgid "CASES"
 msgstr ""
 
 #: header.php:55
-#: index.php:175
+#: index.php:186
 msgid "EXPERTISE"
 msgstr ""
 
 #: header.php:56
-#: index.php:245
+#: index.php:260
 msgid "HISTORY"
 msgstr ""
 
@@ -365,623 +365,641 @@ msgstr ""
 msgid "I build and scale custom WordPress: plugins, Gutenberg blocks and WooCommerce stores. 7+ years, 200+ sites, and measurable performance wins for clients in the US, UK and Germany."
 msgstr ""
 
-#: index.php:30
+#: index.php:31
+#: index.php:637
+msgid "Based in"
+msgstr ""
+
+#: index.php:32
+#: index.php:638
+msgid "Joypurhat, Bangladesh &middot; GMT+6"
+msgstr ""
+
+#: index.php:35
+msgid "Reply"
+msgstr ""
+
+#: index.php:36
+msgid "within one business day"
+msgstr ""
+
+#: index.php:41
 msgid "Start a project"
 msgstr ""
 
-#: index.php:48
+#: index.php:59
 msgid "DEV_WORKFLOW.PHP"
 msgstr ""
 
-#: index.php:70
+#: index.php:81
 msgid "Key results"
 msgstr ""
 
-#: index.php:75
+#: index.php:86
 msgid "Years in WordPress"
 msgstr ""
 
-#: index.php:79
+#: index.php:90
 msgid "Sites Built &amp; Maintained"
 msgstr ""
 
-#: index.php:83
+#: index.php:94
 msgid "Gutenberg Blocks Shipped"
 msgstr ""
 
-#: index.php:87
+#: index.php:98
 msgid "Commercial Divi Modules"
 msgstr ""
 
-#: index.php:98
+#: index.php:109
 msgid "Integrating with the ecosystem"
 msgstr ""
 
-#: index.php:103
+#: index.php:114
 msgid "GUTENBERG"
 msgstr ""
 
-#: index.php:107
+#: index.php:118
 msgid "REACT_JS"
 msgstr ""
 
-#: index.php:111
+#: index.php:122
 msgid "DIVI"
 msgstr ""
 
-#: index.php:115
+#: index.php:126
 msgid "ELEMENTOR"
 msgstr ""
 
-#: index.php:119
+#: index.php:130
 msgid "BEAVER BUILDER"
 msgstr ""
 
-#: index.php:123
+#: index.php:134
 msgid "ACF PRO"
 msgstr ""
 
-#: index.php:127
+#: index.php:138
 msgid "WOOCOMMERCE"
 msgstr ""
 
-#: index.php:131
+#: index.php:142
 msgid "STRIPE"
 msgstr ""
 
-#: index.php:135
+#: index.php:146
 msgid "MEMBERPRESS"
 msgstr ""
 
-#: index.php:139
+#: index.php:150
 msgid "AMAZON S3"
 msgstr ""
 
-#: index.php:143
+#: index.php:154
 msgid "GOHIGHLEVEL"
 msgstr ""
 
-#: index.php:147
+#: index.php:158
 msgid "PANTHEON"
 msgstr ""
 
-#: index.php:151
+#: index.php:162
 msgid "QUERY MONITOR"
 msgstr ""
 
-#: index.php:161
+#: index.php:172
 msgid "PHILOSOPHY"
 msgstr ""
 
-#: index.php:162
+#: index.php:173
 msgid "The Philosophy of"
 msgstr ""
 
-#: index.php:162
+#: index.php:173
 msgid "Clean Execution"
 msgstr ""
 
-#: index.php:165
+#: index.php:176
 msgid "I architect WordPress ecosystems that scale. My approach bridges the gap between high-fidelity Figma designs and robust, performance-driven implementations. I specialize in modular architectures that prioritize developer velocity and long-term maintainability."
 msgstr ""
 
-#: index.php:166
+#: index.php:177
 msgid "I leverage modern standards like PHPCS, Composer, and React.js to ensure every line of code meets enterprise requirements. My goal is simple: extreme performance and invisible stability."
 msgstr ""
 
-#: index.php:176
+#: index.php:187
 msgid "Core Expertise"
 msgstr ""
 
-#: index.php:177
+#: index.php:188
 msgid "Specializing in solutions for complex WP requirements."
 msgstr ""
 
-#: index.php:183
+#: index.php:194
 msgid "Custom Plugin Development"
 msgstr ""
 
-#: index.php:184
+#: index.php:195
 msgid "Production plugins built from scratch — architecture, REST endpoints, admin UI and release pipelines that pass PHPCS, WPCS and Plugin Check before they ship."
 msgstr ""
 
-#: index.php:188
+#: index.php:199
 msgid "Gutenberg &amp; Block Engineering"
 msgstr ""
 
-#: index.php:189
+#: index.php:200
 msgid "Dynamic blocks with PHP server-side rendering, React editors and block.json — plus full site editing themes built on theme.json, templates and patterns."
 msgstr ""
 
-#: index.php:193
+#: index.php:204
 msgid "WooCommerce &amp; Performance"
 msgstr ""
 
-#: index.php:194
+#: index.php:205
 msgid "Store builds and rescues: 5,000-product catalogues, multi-hub fulfilment, and query tuning that took one client's orders page from 3 seconds to 690ms."
 msgstr ""
 
-#: index.php:198
+#: index.php:209
 msgid "Debugging &amp; Optimisation"
 msgstr ""
 
-#: index.php:199
+#: index.php:210
 msgid "Plugin conflicts, migration failures and Core Web Vitals diagnosed with Query Monitor and WP_DEBUG — then fixed at the source instead of papered over."
 msgstr ""
 
-#: index.php:208
+#: index.php:220
 msgid "THE STACK"
 msgstr ""
 
-#: index.php:209
+#: index.php:221
 msgid "My Tech Stack"
 msgstr ""
 
-#: index.php:213
+#: index.php:226
 msgid "LANGUAGES"
 msgstr ""
 
-#: index.php:215
+#: index.php:228
 msgid "PHP 8.x (OOP)"
 msgstr ""
 
-#: index.php:216
+#: index.php:229
 msgid "React.js"
 msgstr ""
 
-#: index.php:217
+#: index.php:230
 msgid "ES6+ JavaScript"
 msgstr ""
 
-#: index.php:218
+#: index.php:231
 msgid "SQL"
 msgstr ""
 
-#: index.php:222
-msgid "TOOLS & WORKFLOW"
+#: index.php:235
+msgid "TOOLS &amp; WORKFLOW"
 msgstr ""
 
-#: index.php:224
+#: index.php:237
 msgid "Tailwind CSS"
 msgstr ""
 
-#: index.php:225
+#: index.php:238
 msgid "Composer / NPM"
 msgstr ""
 
-#: index.php:226
+#: index.php:239
 msgid "PHPCS / Linting"
 msgstr ""
 
-#: index.php:227
+#: index.php:240
 msgid "Git / CI/CD"
 msgstr ""
 
-#: index.php:231
+#: index.php:244
 msgid "WP SPECIALTY"
 msgstr ""
 
-#: index.php:233
+#: index.php:246
 msgid "Divi / Elementor API"
 msgstr ""
 
-#: index.php:234
+#: index.php:247
 msgid "Gutenberg Blocks"
 msgstr ""
 
-#: index.php:235
+#: index.php:248
 msgid "WP REST API"
 msgstr ""
 
-#: index.php:236
+#: index.php:249
 msgid "WooCommerce"
 msgstr ""
 
-#: index.php:246
+#: index.php:261
 msgid "Professional History"
 msgstr ""
 
-#: index.php:253
+#: index.php:269
 msgid "Freelance WordPress Developer"
 msgstr ""
 
-#: index.php:254
+#: index.php:270
 msgid "Apr 2026 - Present"
 msgstr ""
 
-#: index.php:256
+#: index.php:272
 msgid "Self-Employed (Remote)"
 msgstr ""
 
-#: index.php:258
+#: index.php:274
 msgid "Maintain a custom WooCommerce store with about 5,000 products managed outside default WooCommerce: orders route to one of 3 fulfilment hubs based on product attributes and move through about 15 statuses, with customer emails and internal notifications on each change."
 msgstr ""
 
-#: index.php:259
+#: index.php:275
 msgid "Cut the store's orders page load from over 3 seconds to about 690ms: traced about 1,289 queries to theme code that joined order data and searched serialized meta, replaced it with cached order IDs in a 12-hour transient, and brought database time from about 2,600ms to 46-97ms and queries to about 267."
 msgstr ""
 
-#: index.php:260
+#: index.php:276
 msgid "Maintain 4 production WordPress sites after launch: regression-tested core and plugin updates, performance and SEO improvements, security hardening and backlog tasks with clients in the UK, Germany and the US."
 msgstr ""
 
-#: index.php:261
+#: index.php:277
 msgid "Develop a workflow-driven WordPress CRM with custom PHP and REST APIs, consolidating a long-term US client's separate businesses into one system."
 msgstr ""
 
-#: index.php:270
+#: index.php:286
 msgid "WordPress Plugin Developer"
 msgstr ""
 
-#: index.php:271
+#: index.php:287
 msgid "Mar 2025 – Apr 2026"
 msgstr ""
 
-#: index.php:273
+#: index.php:289
 msgid "Zone7 (Remote)"
 msgstr ""
 
-#: index.php:275
+#: index.php:291
 msgid "Cut database query time 30% on a client site (90ms to 63ms on the homepage, Query Monitor) by indexing custom WPDB tables, caching repeated queries and cleaning autoloaded options."
 msgstr ""
 
-#: index.php:276
+#: index.php:292
 msgid "Built 26 Divi modules on reusable PHP 8 and JavaScript OOP patterns for a commercial Divi 5 integration, collaborating with designers and PMs on a 2-week sprint cadence."
 msgstr ""
 
-#: index.php:277
+#: index.php:293
 msgid "Worked in Gitflow: feature branches merged to develop, then to main after senior review, with my own code reviewed by a senior developer and reviewing others' in return."
 msgstr ""
 
-#: index.php:278
+#: index.php:294
 msgid "Released commercial plugins with the team lead: built the zip from main after PHPCS, WPCS, Plugin Check and Divi Marketplace standard checks passed, then published it through EDD."
 msgstr ""
 
-#: index.php:279
+#: index.php:295
 msgid "Troubleshot plugin and theme conflicts and migration failures on live client sites with Query Monitor and WP_DEBUG; covered frontend builds during developer absences."
 msgstr ""
 
-#: index.php:280
+#: index.php:296
 msgid "Built an AI-assisted Module Factory that generates plugin and theme components from feature specs, reducing full-stack development time by 40% versus the team's prior average, measured across the 26 Divi modules."
 msgstr ""
 
-#: index.php:289
-#: index.php:322
+#: index.php:305
+#: index.php:338
 msgid "WordPress Developer"
 msgstr ""
 
-#: index.php:290
+#: index.php:306
 msgid "Jan 2024 – Feb 2025"
 msgstr ""
 
-#: index.php:292
+#: index.php:308
 msgid "WP Gigs (Remote)"
 msgstr ""
 
-#: index.php:294
+#: index.php:310
 msgid "Built plugins with 30+ custom Gutenberg blocks, including dynamic blocks with PHP server-side rendering and React editors, plus custom post types and taxonomies with ACF."
 msgstr ""
 
-#: index.php:295
+#: index.php:311
 msgid "Built the wpgigs.com custom theme, then migrated it to a Full Site Editing block theme using theme.json, templates, patterns and the Interactivity API."
 msgstr ""
 
-#: index.php:296
+#: index.php:312
 msgid "Integrated Amazon S3 and MemberPress APIs to deliver 20,000+ media assets to 1,200+ active members."
 msgstr ""
 
-#: index.php:297
+#: index.php:313
 msgid "Built a custom Gutenberg-based page builder on the REST API and block editor APIs; resolved urgent issues on Beaver Builder sites."
 msgstr ""
 
-#: index.php:306
+#: index.php:322
 msgid "WordPress Theme and Plugin Developer"
 msgstr ""
 
-#: index.php:307
+#: index.php:323
 msgid "Feb 2023 – Dec 2023"
 msgstr ""
 
-#: index.php:309
+#: index.php:325
 msgid "ITclan BD"
 msgstr ""
 
-#: index.php:311
+#: index.php:327
 msgid "Converted 20+ Figma designs into pixel-perfect, responsive, SEO-friendly WooCommerce websites of 15-25 pages each, tested across browsers and devices."
 msgstr ""
 
-#: index.php:312
+#: index.php:328
 msgid "Built custom WooCommerce features: AJAX search, repair-based add-to-cart by brand, model and repair type, custom order PDFs and customer and owner emails (thesmartphone.nl); a referral points system (vapesprimetime.co.uk); and a custom membership registration on custom database tables (fcclubltd.com)."
 msgstr ""
 
-#: index.php:313
+#: index.php:329
 msgid "Integrated the Aamar Pay payment gateway API. Built a multipurpose theme for the TemplateMonster marketplace in three variations (Corporate, Portfolio, WooCommerce) and added two designs to the Le Resto theme."
 msgstr ""
 
-#: index.php:323
+#: index.php:339
 msgid "Oct 2019 – Feb 2023"
 msgstr ""
 
-#: index.php:325
+#: index.php:341
 msgid "Orange Toolz"
 msgstr ""
 
-#: index.php:327
+#: index.php:343
 msgid "Built and maintained 200+ corporate and medical WordPress sites for US clients using Elementor Pro and custom PHP, delivering ongoing monthly updates."
 msgstr ""
 
-#: index.php:328
+#: index.php:344
 msgid "Maintained 40 sites on Pantheon, running theme, plugin and core updates with terminus across dev, multidev and live, using Pantheon backups."
 msgstr ""
 
-#: index.php:329
+#: index.php:345
 msgid "Integrated GoHighLevel APIs for lead capture and conversion tracking across 10+ client practices."
 msgstr ""
 
-#: index.php:338
+#: index.php:354
 msgid "Web Developer / Designer"
 msgstr ""
 
-#: index.php:339
+#: index.php:355
 msgid "Apr 2016 – Oct 2019"
 msgstr ""
 
-#: index.php:341
+#: index.php:357
 msgid "BeLocal Today (Remote) &amp; Softnio"
 msgstr ""
 
-#: index.php:343
+#: index.php:359
 msgid "Built and optimized 50+ local-business WordPress sites for Gold Coast, Brisbane and Sunshine Coast clients: SEO, loading speed and Google Maps citations."
 msgstr ""
 
-#: index.php:344
+#: index.php:360
 msgid "Converted Figma designs into responsive HTML, CSS and WordPress sites with CSS animations and cross-browser consistency."
 msgstr ""
 
-#: index.php:352
+#: index.php:368
 msgid "EDUCATION"
 msgstr ""
 
-#: index.php:354
+#: index.php:370
 msgid "Diploma in Computer Technology"
 msgstr ""
 
-#: index.php:355
+#: index.php:371
 msgid "Naogaon Polytechnic Institute, Naogaon, Bangladesh | 2015"
 msgstr ""
 
-#: index.php:357
+#: index.php:373
 msgid "Coursework toward B.Sc. in Computer Science and Engineering"
 msgstr ""
 
-#: index.php:358
+#: index.php:374
 msgid "Bangladesh University, Dhaka"
 msgstr ""
 
-#: index.php:368
+#: index.php:385
 msgid "Things I've built and shipped"
 msgstr ""
 
-#: index.php:369
+#: index.php:386
 msgid "Live client sites, published plugins and open-source projects."
 msgstr ""
 
-#: index.php:373
+#: index.php:391
 msgid "Client Sites"
 msgstr ""
 
-#: index.php:375
+#: index.php:393
 msgid "Perfect Smiles Are Us"
 msgstr ""
 
-#: index.php:376
+#: index.php:394
 msgid "Valley Home Health Services"
 msgstr ""
 
-#: index.php:377
+#: index.php:395
 msgid "Zone7"
 msgstr ""
 
-#: index.php:382
+#: index.php:400
 msgid "Published Plugins"
 msgstr ""
 
-#: index.php:386
+#: index.php:404
 msgid "AR Back to Top"
 msgstr ""
 
-#: index.php:390
+#: index.php:408
 msgid "ClanDevs Smart Catalog Filters"
 msgstr ""
 
-#: index.php:396
+#: index.php:414
 msgid "Open Source on GitHub"
 msgstr ""
 
-#: index.php:400
+#: index.php:418
 msgid "WooCommerce Mini Cart AJAX"
 msgstr ""
 
-#: index.php:405
+#: index.php:423
 msgid "ProofPulse"
 msgstr ""
 
-#: index.php:409
+#: index.php:427
 msgid "commerce-blocks"
 msgstr ""
 
-#: index.php:413
+#: index.php:431
 msgid "tabskit-pro"
 msgstr ""
 
-#: index.php:424
+#: index.php:443
 msgid "CASE STUDIES"
 msgstr ""
 
-#: index.php:425
+#: index.php:444
 msgid "Selected Case Studies"
 msgstr ""
 
-#: index.php:426
+#: index.php:445
 msgid "A glimpse into work built with precision."
 msgstr ""
 
-#: index.php:459
+#: index.php:479
 msgid "Load More"
 msgstr ""
 
-#: index.php:471
+#: index.php:490
 msgid "OPEN SOURCE"
 msgstr ""
 
-#: index.php:472
+#: index.php:491
 msgid "Plugins &amp; tools I publish"
 msgstr ""
 
-#: index.php:473
+#: index.php:492
 msgid "Since 2015 I have shipped 78 public repositories — WordPress plugins, Gutenberg blocks and TypeScript tooling. The mini-cart plugin below is the one that took off; the rest are what I build with clients every day."
 msgstr ""
 
-#: index.php:478
+#: index.php:497
 msgid "Public repositories"
 msgstr ""
 
-#: index.php:482
+#: index.php:501
 msgid "Stars earned"
 msgstr ""
 
-#: index.php:486
+#: index.php:505
 msgid "Followers"
 msgstr ""
 
-#: index.php:498
+#: index.php:517
 msgid "Most starred · 14 stars"
 msgstr ""
 
-#: index.php:501
+#: index.php:520
 msgid "anisur2805 /"
 msgstr ""
 
-#: index.php:504
+#: index.php:523
 msgid "PHP"
 msgstr ""
 
-#: index.php:506
+#: index.php:525
 msgid "A WooCommerce mini cart sidebar with AJAX price and amount updates — no page reload, no jQuery dependency."
 msgstr ""
 
-#: index.php:508
+#: index.php:527
 msgid "View Source →"
 msgstr ""
 
-#: index.php:549
+#: index.php:566
+msgid "VOICES"
+msgstr ""
+
+#: index.php:567
+msgid "Words from past clients"
+msgstr ""
+
+#: index.php:573
 msgid "\"Best WordPress service on Fiverr. Always responsive, quick turnaround. Always very happy with the service.\""
 msgstr ""
 
-#: index.php:553
+#: index.php:575
 msgid "Fiverr Client"
 msgstr ""
 
-#: index.php:554
+#: index.php:576
 msgid "Verified Purchase"
 msgstr ""
 
-#: index.php:560
+#: index.php:581
 msgid "\"Wonderful to work with. Highly skilled in updating and maintaining WordPress webpages, theme design, and customization.\""
 msgstr ""
 
-#: index.php:564
+#: index.php:583
 msgid "Upwork Client"
 msgstr ""
 
-#: index.php:565
+#: index.php:584
 msgid "Project Review"
 msgstr ""
 
-#: index.php:571
+#: index.php:589
 msgid "\"Highly technical and detail-oriented. Successfully delivered a complex WordPress theme design and customization project ahead of schedule.\""
 msgstr ""
 
-#: index.php:575
+#: index.php:591
 msgid "Enterprise Partner"
 msgstr ""
 
-#: index.php:576
+#: index.php:592
 msgid "Technical Lead"
 msgstr ""
 
-#: index.php:590
+#: index.php:604
 msgid "Have a project"
 msgstr ""
 
-#: index.php:590
+#: index.php:604
 msgid "in mind?"
 msgstr ""
 
-#: index.php:593
+#: index.php:611
 msgid ""
 "Tell me what you're building — a custom plugin, a WooCommerce store that needs\n"
 "\t\t\t\t\t\tto be faster, or a site that has outgrown its theme. I reply within one business day."
 msgstr ""
 
-#: index.php:605
-#: index.php:639
+#: index.php:623
+#: index.php:657
 msgid "Email"
 msgstr ""
 
-#: index.php:612
+#: index.php:630
 msgid "Rather talk first?"
 msgstr ""
 
-#: index.php:613
+#: index.php:631
 msgid "Book a 30-minute call"
 msgstr ""
 
-#: index.php:619
-msgid "Based in"
-msgstr ""
-
-#: index.php:620
-msgid "Joypurhat, Bangladesh &middot; GMT+6"
-msgstr ""
-
-#: index.php:636
+#: index.php:654
 msgid "Your Name"
 msgstr ""
 
-#: index.php:640
+#: index.php:658
 msgid "you@company.com"
 msgstr ""
 
-#: index.php:643
+#: index.php:661
 msgid "Phone"
 msgstr ""
 
-#: index.php:643
-#: index.php:647
+#: index.php:661
+#: index.php:665
 msgid "(optional)"
 msgstr ""
 
-#: index.php:644
+#: index.php:662
 msgid "e.g. +1 555 0199"
 msgstr ""
 
-#: index.php:648
+#: index.php:666
 msgid "Project type, topic, or question"
 msgstr ""
 
-#: index.php:651
+#: index.php:669
 msgid "Message"
 msgstr ""
 
-#: index.php:652
+#: index.php:670
 msgid "Your Message"
 msgstr ""
 
-#: index.php:655
+#: index.php:673
 msgid "Website"
 msgstr ""
 
-#: index.php:658
+#: index.php:676
 msgid "Send"
 msgstr ""
